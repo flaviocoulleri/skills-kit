@@ -1,0 +1,261 @@
+{
+ "errors": [],
+ "warnings": [],
+ "counts": {
+  "Contact": 2,
+  "Entitlement": 1,
+  "Knowledge__kav": 2,
+  "QuickText": 1,
+  "Case": 5,
+  "CaseArticle": 3,
+  "CaseComment": 2,
+  "Task": 2,
+  "MessagingEndUser": 1,
+  "MessagingSession": 1,
+  "ConversationEntry": 9,
+  "EmailMessage": 3
+ },
+ "cases": [
+  {
+   "scenario": "whatsapp_bot",
+   "case": "00002050",
+   "status": "Working",
+   "origin": "WhatsApp",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  },
+  {
+   "scenario": "email",
+   "case": "00002051",
+   "status": "Waiting on Customer",
+   "origin": "Email",
+   "milestones": 3,
+   "overdue": [
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  },
+  {
+   "scenario": "phone_breach",
+   "case": "00002052",
+   "status": "Escalated",
+   "origin": "Phone",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  },
+  {
+   "scenario": "web_queue",
+   "case": "00002053",
+   "status": "New",
+   "origin": "Website",
+   "milestones": 3,
+   "overdue": [
+    "First Response"
+   ]
+  },
+  {
+   "scenario": "closed",
+   "case": "00002054",
+   "status": "Closed",
+   "origin": "Email",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  }
+ ],
+ "agent": "Matias Lopez",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj00004404fBAAQ/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "case_whatsapp_bot": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003mk4ppAAA/view",
+  "messaging_session": "https://pr1782405263810.lightning.force.com/lightning/r/MessagingSession/0Mwaj00000L022XCAR/view",
+  "case_email": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003mk4pqAAA/view",
+  "case_phone_breach": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003mk4prAAA/view",
+  "case_web_queue": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003mk4psAAA/view",
+  "case_closed": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003mk4ptAAA/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001H2Ky5AAF/view",
+  "knowledge_0": "https://pr1782405263810.lightning.force.com/lightning/r/Knowledge__kav/ka0aj0000039fv3AAA/view",
+  "knowledge_1": "https://pr1782405263810.lightning.force.com/lightning/r/Knowledge__kav/ka0aj0000039fwfAAA/view"
+ },
+ "created": [
+  {
+   "obj": "Contact",
+   "id": "003aj00002VAE6rAAH",
+   "label": "contact Méndez"
+  },
+  {
+   "obj": "Contact",
+   "id": "003aj00002VAE6sAAH",
+   "label": "contact Méndez"
+  },
+  {
+   "obj": "Entitlement",
+   "id": "550aj00001H2Ky5AAF",
+   "label": "entitlement"
+  },
+  {
+   "obj": "Knowledge__kav",
+   "id": "ka0aj0000039fv3AAA",
+   "label": "knowledge Clínica Pasteur — Documentación y autorizaciones para tus estudios"
+  },
+  {
+   "obj": "Knowledge__kav",
+   "id": "ka0aj0000039fwfAAA",
+   "label": "knowledge Clínica Pasteur — Facturación, copagos y cómo hacer un reclamo"
+  },
+  {
+   "obj": "QuickText",
+   "id": "574aj0000041MLxAAM",
+   "label": "quicktext Saludo Clínica Pasteur"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003mk4ppAAA",
+   "label": "case [whatsapp_bot] Autorización rechazada para estudios del chequeo anual"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003mk4pqAAA",
+   "label": "case [email] Cobro duplicado de copago en consulta de septiembre"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003mk4prAAA",
+   "label": "case [phone_breach] Demora en resultados de laboratorio en el Portal Pacientes"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003mk4psAAA",
+   "label": "case [web_queue] Solicitud de copia de historia clínica para segunda opinión"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003mk4ptAAA",
+   "label": "case [closed] Encuesta de satisfacción negativa: espera en admisión del Centro de Atención Integral"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000HSG1AAO",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000SpL8jAAF",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NArU1EAL",
+   "label": "task Reenviar autorización de ergometría a la prepaga — Laura Méndez"
+  },
+  {
+   "obj": "MessagingEndUser",
+   "id": "0PAaj00000GLVZ3GAP",
+   "label": "messaging end user"
+  },
+  {
+   "obj": "MessagingSession",
+   "id": "0Mwaj00000L022XCAR",
+   "label": "messaging session"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyLCAV",
+   "label": "conversation entry 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyMCAV",
+   "label": "conversation entry 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyNCAV",
+   "label": "conversation entry 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyOCAV",
+   "label": "conversation entry 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyPCAV",
+   "label": "conversation entry 5"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyQCAV",
+   "label": "conversation entry 6"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyRCAV",
+   "label": "conversation entry 7"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDySCAV",
+   "label": "conversation entry 8"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ApDyTCAV",
+   "label": "conversation entry 9"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000HSHdAAO",
+   "label": "case-article 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000007bZxFAAU",
+   "label": "email 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000007bZxGAAU",
+   "label": "email 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000007bZxHAAU",
+   "label": "email 2"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000SpLofAAF",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NArnNEAT",
+   "label": "task Llamada entrante 0810: reclamo por resultados no publicados en el Portal Pacientes"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000HSJFAA4",
+   "label": "case-article 0"
+  }
+ ]
+}

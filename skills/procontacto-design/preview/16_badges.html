@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Badges" subtitle="Pillar chips and status badges" viewport="700x220" --><html><head><meta charset="utf-8"><title>Badges & chips</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:var(--font-sans);padding:28px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.45);margin-bottom:6px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:9999px;letter-spacing:-.005em}
+  .b-blue{background:rgba(0,98,255,.18);color:#99CCFF;border:1px solid rgba(0,98,255,.4)}
+  .b-violet{background:rgba(143,122,255,.18);color:#BEAFFF;border:1px solid rgba(143,122,255,.4)}
+  .b-success{background:rgba(0,144,96,.18);color:#C1E7D5;border:1px solid rgba(0,144,96,.45)}
+  .b-info{background:rgba(0,112,221,.18);color:#99CCFF;border:1px solid rgba(0,112,221,.45)}
+  .b-error{background:rgba(210,30,65,.18);color:#FBCCD7;border:1px solid rgba(210,30,65,.45)}
+  .b-warn{background:rgba(223,77,3,.18);color:#FDCCB9;border:1px solid rgba(223,77,3,.45)}
+  .b-neutral{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.12)}
+  .dot{width:6px;height:6px;border-radius:50%}
+</style></head><body>
+  <div><div class="label">Pillars</div>
+  <div class="row">
+    <span class="badge b-blue">Integral</span>
+    <span class="badge b-violet">Personalizado</span>
+    <span class="badge b-blue">Certificado</span>
+    <span class="badge b-violet">Tecnología</span>
+  </div></div>
+  <div><div class="label">Status</div>
+  <div class="row">
+    <span class="badge b-success"><span class="dot" style="background:#C1E7D5"></span>Activo</span>
+    <span class="badge b-info">En implementación</span>
+    <span class="badge b-warn">Token por vencer</span>
+    <span class="badge b-error">Falló</span>
+    <span class="badge b-neutral">Borrador</span>
+  </div></div>
+</body></html>

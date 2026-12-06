@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- @dsCard group="Spacing" name="Radii" subtitle="xs → pill" viewport="700x160" --><html><head><meta charset="utf-8"><title>Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:var(--font-sans);padding:24px;height:100%}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:end}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .box{width:64px;height:64px;background:#0062FF;}
+  .label{font-size:10px;color:rgba(255,255,255,.55);font-family:var(--font-mono)}
+</style></head><body><div class="grid">
+  <div class="cell"><div class="box" style="border-radius:4px"></div><div class="label">xs · 4</div></div>
+  <div class="cell"><div class="box" style="border-radius:6px"></div><div class="label">sm · 6</div></div>
+  <div class="cell"><div class="box" style="border-radius:10px"></div><div class="label">md · 10</div></div>
+  <div class="cell"><div class="box" style="border-radius:16px"></div><div class="label">lg · 16</div></div>
+  <div class="cell"><div class="box" style="border-radius:24px"></div><div class="label">xl · 24</div></div>
+  <div class="cell"><div class="box" style="border-radius:32px"></div><div class="label">2xl · 32</div></div>
+  <div class="cell"><div class="box" style="border-radius:9999px"></div><div class="label">pill</div></div>
+</div></body></html>

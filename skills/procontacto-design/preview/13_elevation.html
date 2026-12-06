@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- @dsCard group="Spacing" name="Elevation" subtitle="sm · md · lg · glow" viewport="700x220" --><html><head><meta charset="utf-8"><title>Elevation</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:var(--font-sans);padding:28px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:#1F1F1F;border:1px solid rgba(255,255,255,.10);border-radius:14px;height:120px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+  .name{font-size:12px;font-weight:700}
+  .desc{font-size:11px;color:rgba(255,255,255,.55);font-family:var(--font-mono)}
+  .sm{box-shadow:0 1px 2px rgba(0,0,0,.45)}
+  .md{box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .lg{box-shadow:0 24px 64px rgba(0,0,0,.55)}
+  .glow{box-shadow:0 0 0 1px rgba(0,98,255,.4),0 8px 32px rgba(0,98,255,.35)}
+</style></head><body><div class="grid">
+  <div class="card sm"><div class="name">shadow-sm</div><div class="desc">subtle separation</div></div>
+  <div class="card md"><div class="name">shadow-md</div><div class="desc">floating cards</div></div>
+  <div class="card lg"><div class="name">shadow-lg</div><div class="desc">modals, popovers</div></div>
+  <div class="card glow"><div class="name">glow-blue</div><div class="desc">focused primary CTA</div></div>
+</div></body></html>

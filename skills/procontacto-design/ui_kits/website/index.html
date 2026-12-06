@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Website" name="Website UI Kit" subtitle="ProContacto marketing site — Hero, Pillars, Services, Cases, CTA, Contact, Footer" -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>ProContacto · Aliados en tu transformación</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../assets/logo/favicon.png">
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="components/Chrome.jsx"></script>
+  <script type="text/babel" src="components/Sections.jsx"></script>
+  <script type="text/babel" src="components/ContactForm.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      const [view, setView] = React.useState("home");
+      const contactRef = React.useRef(null);
+      const goContact = () => {
+        setView("contacto");
+        setTimeout(() => {
+          if (contactRef.current) {
+            const top = contactRef.current.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top, behavior: "smooth" });
+          }
+        }, 60);
+      };
+      React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+
+      return (
+        <div className="pc-app" data-screen-label="ProContacto Website">
+          <PCNavBar active={view} onNavigate={(id)=>{ setView(id); if (id==="contacto") goContact(); else window.scrollTo({top:0, behavior:"smooth"}); }}/>
+          <main className="pc-main">
+            <PCHero onCta={goContact}/>
+            <PCPillars/>
+            <PCServices/>
+            <PCCases/>
+            <PCCTABand onCta={goContact}/>
+
+            <section className="pc-contact" id="contacto" ref={contactRef}>
+              <div className="pc-contact__copy">
+                <span className="pc-overline" style={{color:"#99CCFF"}}>Contacto</span>
+                <h2>Hablemos de tu negocio.</h2>
+                <p>Cuéntanos qué quieres transformar. Un consultor de ProContacto te contactará en menos de 24 horas hábiles con un primer diagnóstico.</p>
+                <ul style={{listStyle:"none", padding:0, marginTop:24, color:"rgba(255,255,255,.7)", fontSize:14, display:"flex", flexDirection:"column", gap:10}}>
+                  <li><strong style={{color:"#fff"}}>Ciudad de México</strong> · MX</li>
+                  <li><strong style={{color:"#fff"}}>Buenos Aires</strong> · AR</li>
+                  <li><strong style={{color:"#fff"}}>Bogotá</strong> · CO</li>
+                </ul>
+              </div>
+              <PCContactForm onSent={()=>{ setTimeout(()=>window.lucide && window.lucide.createIcons(), 30); }}/>
+            </section>
+          </main>
+          <PCFooter/>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>

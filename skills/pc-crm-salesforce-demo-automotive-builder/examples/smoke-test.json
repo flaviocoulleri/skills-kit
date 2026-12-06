@@ -1,0 +1,47 @@
+{
+  "scenario": "smoke-test",
+  "description": "Prueba minima del motor (insert, match, then, update de registro existente con restore, SA en pasos, limpieza). Se borra con teardown.",
+  "anchor": "2026-10-05",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "utc_offset": "-03:00",
+  "constants": {
+    "pricebook": { "soql": "SELECT Id FROM Pricebook2 WHERE IsStandard = true LIMIT 1" },
+    "territory": { "soql": "SELECT Id FROM ServiceTerritory WHERE Name = '*San Francisco' AND IsActive = true LIMIT 1" },
+    "worktype_maint": { "soql": "SELECT Id FROM WorkType WHERE Name = 'Maintenance' LIMIT 1" },
+    "tech": { "soql": "SELECT Id FROM ServiceResource WHERE Name = 'Alan Reed' AND IsActive = true LIMIT 1" },
+    "restore_target": { "soql": "SELECT Id FROM Account WHERE Name = 'Lepic S.A. - Renault Buenos Aires' LIMIT 1" }
+  },
+  "orgs": {
+    "coworker": { "constants": { "restore_target": { "soql": "SELECT Id FROM Account WHERE Name = 'Lepic S.A. - Renault Buenos Aires' LIMIT 1" } } }
+  },
+  "phases": [
+    { "name": "base", "records": [
+      { "key": "prod", "sobject": "Product2", "fields": { "Name": "ZZ Smoke Test Producto", "ProductCode": "ZZ-SMOKE-1", "IsActive": true } },
+      { "key": "pbe", "sobject": "PricebookEntry", "match": "SELECT Id FROM PricebookEntry WHERE Pricebook2Id = '$c:pricebook' AND Product2Id = @prod",
+        "fields": { "Pricebook2Id": "$c:pricebook", "Product2Id": "@prod", "UnitPrice": 100, "IsActive": true } },
+      { "key": "pa", "sobject": "Account", "fields": { "RecordTypeId": { "$oneOf": ["$rt:Account.Auto_IDO_Consumer", "$rt:Account.PersonAccount"] }, "FirstName": "Zeta", "LastName": "Smoke Test",
+        "PersonMailingCity": "Buenos Aires", "PersonMailingCountryCode": "AR", "Description": "Registro de prueba del motor (se borra)" } },
+      { "key": "opp", "sobject": "Opportunity", "fields": { "Name": "ZZ Smoke Test Opp", "AccountId": "@pa", "ContactId": "@pa.PersonContactId",
+        "StageName": { "$oneOf": ["Negociación", "Negotiation"] }, "CloseDate": "$d:+10", "Pricebook2Id": "$c:pricebook" } },
+      { "key": "ord", "sobject": "Order", "fields": { "AccountId": "@pa", "Name": "ZZ Smoke Pedido", "EffectiveDate": "$d:-5", "Status": "Draft", "Pricebook2Id": "$c:pricebook" } },
+      { "key": "ord_item", "sobject": "OrderItem", "fields": { "OrderId": "@ord", "PricebookEntryId": "@pbe", "Quantity": 2, "UnitPrice": 100 } },
+      { "key": "ord_status", "sobject": "Order", "update": "@ord", "fields": {}, "then": [ { "Status": "Activated" } ] },
+      { "key": "ctr", "sobject": "Contract", "fields": { "AccountId": "@pa", "StartDate": "$d:-5", "ContractTerm": 12, "Status": "Draft", "?Name": "ZZ Smoke", "Description": "ZZ Smoke contrato" },
+        "then": [ { "Status": "Activated" } ] },
+      { "key": "restore_dealer", "sobject": "Account", "update": "$c:restore_target", "restore": true, "fields": { "Description": "ZZ smoke: este texto se restaura en el teardown" } }
+    ]},
+    { "name": "servicio", "records": [
+      { "key": "wo", "sobject": "WorkOrder", "fields": { "Subject": "ZZ Smoke WO", "AccountId": "@pa", "ServiceTerritoryId": "$c:territory", "WorkTypeId": "$c:worktype_maint",
+        "Pricebook2Id": "$c:pricebook", "Status": "Scheduled", "StartDate": "$dt:+3@08:00", "EndDate": "$dt:+3@12:00", "CountryCode": "AR" } },
+      { "key": "sa", "sobject": "ServiceAppointment", "fields": { "ParentRecordId": "@wo", "Subject": "ZZ Smoke SA", "ServiceTerritoryId": "$c:territory",
+        "EarliestStartTime": "$dt:+3@08:00", "DueDate": "$dt:+3@12:00", "SchedStartTime": "$dt:+3@09:00", "SchedEndTime": "$dt:+3@10:00" } },
+      { "key": "sa_ar", "sobject": "AssignedResource", "fields": { "ServiceAppointmentId": "@sa", "ServiceResourceId": "$c:tech" } },
+      { "key": "sa_status", "sobject": "ServiceAppointment", "update": "@sa", "fields": {}, "then": [ { "Status": "Scheduled" } ] }
+    ],
+    "cleanup": [
+      "SELECT Id FROM ServiceAppointment WHERE ParentRecordId = @wo AND Status = 'None'",
+      "SELECT Id FROM WorkOrderLineItem WHERE WorkOrderId = @wo AND Quantity = null",
+      "SELECT Id FROM WorkPlan WHERE WorkOrderId = @wo"
+    ]}
+  ]
+}

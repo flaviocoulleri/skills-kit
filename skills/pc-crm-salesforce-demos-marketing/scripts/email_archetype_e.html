@@ -1,0 +1,65 @@
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><title>{{subject}}</title></head><body style="background-color:#f4f4f4; margin:0; padding:0;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f4f4" style="background-color:#f4f4f4;"><tbody><tr><td align="center" style="padding:30px 16px;">
+<table width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px; border-radius:12px; overflow:hidden; background-color:#ffffff; border:1px solid #e5e5e5;"><tbody>
+<tr><td align="center" style="padding:{{HEADER_PAD}};">
+  {{LOGO_BLOCK}}<p style="font-family:{{FONT}}; font-size:26px; font-weight:900; text-align:center; margin:0; letter-spacing:-0.5px;"><span style="color:#111111;">{{brand_part1}}</span><span style="color:{{ACCENT_TEXT}};">{{brand_part2}}</span></p>{{LOGO_BLOCK_END}}
+</td></tr>
+<tr><td align="center" style="padding:0;">
+  <div style="background: linear-gradient(135deg, {{TINT_LIGHT}} 0%, {{TINT}} 100%); padding:40px 30px; text-align:center;">
+    <p style="font-family:{{FONT}}; font-size:13px; letter-spacing:3px; color:{{ACCENT_TEXT}}; text-transform:uppercase; margin:0 0 10px; font-weight:700;">{{eyebrow}}</p>
+    <h1 style="font-family:{{FONT}}; font-size:32px; line-height:38px; color:#111111; margin:0 0 8px; font-weight:900;">{{headline1}}<br />{{headline2_prefix}} <span style="color:{{ACCENT_TEXT}};">{{headline2_highlight}}</span></h1>
+    <p style="font-family:{{FONT}}; font-size:16px; line-height:24px; color:#4a4a4a; margin:0;">{{hero}}</p>
+  </div>
+</td></tr>
+<tr><td style="padding:26px 30px 0;">
+  <p style="font-family:{{FONT}}; font-size:15px; color:#333333; line-height:1.6; margin:0;">Hola, <strong>{{persona_name}}</strong> — {{persona_line}}</p>
+</td></tr>
+<tr><td align="center" style="padding:18px 30px 12px;">
+  <table cellpadding="0" cellspacing="0" border="0" style="border-radius:6px; background-color:{{TINT_LIGHT}}; border:1px solid {{ACCENT}};"><tbody><tr><td style="padding:8px 18px;">
+    <p style="font-family:{{FONT}}; font-size:13px; font-weight:700; color:{{ACCENT_TEXT}}; margin:0;">{{badge}}</p>
+  </td></tr></tbody></table>
+</td></tr>
+<tr><td align="center" style="padding:6px 30px 30px;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f8f8f6" style="border:1px solid #e5e5e5; border-radius:10px; background-color:#f8f8f6;"><tbody><tr><td align="center" style="padding:24px 20px;">
+    <p style="font-family:{{FONT}}; font-size:13px; color:#7a7a7a; text-transform:uppercase; letter-spacing:2px; margin:0 0 8px;">{{stat_label}}</p>
+    <p style="font-family:{{FONT}}; font-size:44px; font-weight:900; color:{{ACCENT_TEXT}}; margin:0 0 4px; line-height:1;">{{stat_value}}</p>
+    <p style="font-family:{{FONT}}; font-size:13px; color:#4a4a4a; margin:0; font-weight:700;">{{stat_sublabel}}</p>
+  </td></tr></tbody></table>
+</td></tr>
+<tr><td align="center" style="padding:0 30px 30px;">
+  <a href="{{cta_url}}" target="_blank" style="display:inline-block; background-color:#111111; color:#ffffff; font-family:{{FONT}}; font-size:16px; font-weight:700; text-decoration:none; padding:16px 48px; border-radius:8px; letter-spacing:0.5px;">{{cta}}</a>
+</td></tr>
+<tr><td style="padding:0 30px;"><hr style="border:none; border-top:1px solid #e5e5e5;" /></td></tr>
+<tr><td style="padding:30px;">
+  <h2 style="font-family:{{FONT}}; font-size:20px; color:#111111; text-align:center; margin:0 0 8px;">{{items_title}}</h2>
+  <p style="font-family:{{FONT}}; font-size:14px; color:#7a7a7a; text-align:center; margin:0 0 20px;">{{items_subtitle}}</p>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>{{ITEM_ROWS}}</tbody></table>
+</td></tr>
+<tr><td style="padding:0 30px;"><hr style="border:none; border-top:1px solid #e5e5e5;" /></td></tr>
+<tr><td style="padding:30px;">
+  <h2 style="font-family:{{FONT}}; font-size:20px; color:#111111; text-align:center; margin:0 0 20px;">{{cmp_title}}</h2>
+  <table width="100%" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+    <td width="50%" style="padding:16px; vertical-align:top; background-color:#f8f8f6; border-radius:8px; border:1px solid #e5e5e5;">
+      <p style="font-family:{{FONT}}; font-size:12px; font-weight:700; color:#7a7a7a; margin:0 0 6px; text-transform:uppercase; letter-spacing:1px;">{{cmp_neg_label}}</p>
+      <p style="font-family:{{FONT}}; font-size:14px; color:#4a4a4a; margin:0;">{{cmp_neg}}</p>
+    </td>
+    <td width="16">&nbsp;</td>
+    <td width="50%" style="padding:16px; vertical-align:top; background-color:{{TINT_LIGHT}}; border-radius:8px; border:1px solid {{ACCENT}};">
+      <p style="font-family:{{FONT}}; font-size:12px; font-weight:700; color:{{ACCENT_TEXT}}; margin:0 0 6px; text-transform:uppercase; letter-spacing:1px;">{{cmp_pos_label}}</p>
+      <p style="font-family:{{FONT}}; font-size:14px; color:#111111; margin:0;">{{cmp_pos}}</p>
+    </td>
+  </tr></tbody></table>
+</td></tr>
+<tr><td align="center" style="padding:0 30px 10px;">
+  <a href="{{cta_url}}" target="_blank" style="display:inline-block; background-color:#111111; color:#ffffff; font-family:{{FONT}}; font-size:16px; font-weight:700; text-decoration:none; padding:16px 48px; border-radius:8px; letter-spacing:0.5px;">{{cta2}}</a>
+</td></tr>
+<tr><td align="center" style="padding:0 30px 20px;">
+  <p style="font-family:{{FONT}}; font-size:12px; color:#7a7a7a; margin:0;">{{alt_contact}}</p>
+</td></tr>
+<tr><td style="padding:0 30px;"><hr style="border:none; border-top:1px solid #e5e5e5;" /></td></tr>
+<tr><td align="center" style="padding:30px;">
+  <p style="font-family:{{FONT}}; font-size:11px; color:#999999; line-height:18px; margin:0 0 12px;">{{account}} · {{domain}}<br />{{why}}<br />{{UNSUB}} <a href="#" style="font-family:{{FONT}}; color:{{ACCENT_TEXT}}; text-decoration:underline;">Cancelar suscripción</a></p>
+</td></tr>
+</tbody></table>
+</td></tr></tbody></table>
+</body></html>

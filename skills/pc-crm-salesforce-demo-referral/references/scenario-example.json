@@ -1,0 +1,85 @@
+{
+ "org": "demos2026",
+ "client": "Laboratorios Andrómaco (Argentina)",
+ "today": "2026-10-08",
+ "hero": "lucia",
+ "txn_prefix": "AND",
+ "points_per_usd": 10,
+ "estimated_referral_value_usd": 85,
+ "locations": ["Farmacity Online", "Farmacia adherida"],
+ "program": {"name": "Club Dermaglós", "description": "Programa de fidelización de Laboratorios Andrómaco para consumidores de Dermaglós e Hipoglós."},
+ "referral_program": {"name": "Referidos Club Dermaglós", "description": "Programa \"Invitá a una amiga\": la socia comparte su código, la amiga recibe 20% off y la socia suma puntos."},
+ "currencies": {"redeemable": "Puntos Dermaglós", "qualifying": "Puntos Nivel", "expiry_months": 12},
+ "tier_group": {
+  "name": "Niveles Club Dermaglós",
+  "description": "Esencial, Plus y Ultra según puntos de nivel acumulados en 12 meses.",
+  "tiers": [
+   {"name": "Esencial", "min": 0, "max": 1999, "color": "#9BC4E2", "description": "Nivel de ingreso: 10 puntos por dólar y regalo de cumpleaños."},
+   {"name": "Plus", "min": 2000, "max": 4999, "color": "#2E7DBE", "description": "Envío gratis en e-commerce y muestras de lanzamientos."},
+   {"name": "Ultra", "min": 5000, "max": null, "color": "#0B3C6E", "description": "Consulta con dermatóloga del programa y 15% off permanente."}
+  ]
+ },
+ "voucher": {"name": "Bienvenida Amiga 20% Dermaglós", "percent": 20, "days": 60, "prefix": "AMIGA", "description": "20% off en la primera compra de la amiga referida (línea facial Dermaglós)."},
+ "promotion": {
+  "name": "Invitá a una amiga — Club Dermaglós",
+  "display_name": "Invitá a una amiga",
+  "code": "INVITADERMA",
+  "advocate_points": 1500,
+  "friend_signup_points": 200,
+  "start_days_ago": 40,
+  "end_date": "2026-12-31",
+  "objective": "Sumar 2.500 nuevas socias al Club Dermaglós antes de fin de año con un CAC menor al de medios pagos.",
+  "description": "La socia comparte su código. La amiga recibe 20% off en su primera compra y la socia suma 1.500 Puntos Dermaglós cuando la amiga compra.",
+  "terms": "Válido en farmacias adheridas y tienda online. Máximo 10 amigas por socia. Puntos acreditados a los 7 días de la compra.",
+  "stage_names": {
+   "Promotion Launched": "Lanzamiento",
+   "Advocate Joins Promotion": "Socia se suma",
+   "Advocate Refers Friend": "Socia invita amiga",
+   "Friend Signs Up": "Amiga se registra",
+   "Friend Completes First Purchase": "Amiga hace su primera compra"
+  }
+ },
+ "products": [
+  {"code": "DG-MIC-200", "name": "Dermaglós Agua Micelar 200 ml", "price_usd": 10, "brand": "Dermaglós", "family": "Dermocosmética", "description": "Limpieza facial para piel sensible."},
+  {"code": "DG-SER-AH30", "name": "Dermaglós Sérum Ácido Hialurónico 30 ml", "price_usd": 22, "brand": "Dermaglós", "family": "Dermocosmética", "description": "Hidratación intensiva facial."},
+  {"code": "DG-ULT-50", "name": "Dermaglós Crema Antiedad Ultra 50 g", "price_usd": 26, "brand": "Dermaglós", "family": "Dermocosmética", "description": "Línea Ultra, cuidado antiedad."},
+  {"code": "DG-SOL-50", "name": "Dermaglós Protector Solar FPS 50 200 ml", "price_usd": 19, "brand": "Dermaglós", "family": "Dermocosmética", "description": "Protección solar corporal."},
+  {"code": "HG-PAS-120", "name": "Hipoglós Pasta 120 g", "price_usd": 8, "brand": "Hipoglós", "family": "Dermocosmética", "description": "Cuidado de la piel del bebé."}
+ ],
+ "people": [
+  {"key": "lucia", "first": "Lucía", "last": "Fernández", "email": "lucia.fernandez@demo-andromaco.com", "phone": "+54 9 11 5523-8841", "city": "Palermo, CABA", "state": "Buenos Aires"},
+  {"key": "paula", "first": "Paula", "last": "Acosta", "email": "paula.acosta@demo-andromaco.com", "phone": "+54 9 351 612-4470", "city": "Córdoba", "state": "Córdoba"},
+  {"key": "flor", "first": "Florencia", "last": "Medina", "email": "florencia.medina@demo-andromaco.com", "phone": "+54 9 341 588-2093", "city": "Rosario", "state": "Santa Fe"},
+  {"key": "sofia", "first": "Sofía", "last": "Romero", "email": "sofia.romero@demo-andromaco.com", "phone": "+54 9 11 6047-1185", "city": "Belgrano, CABA", "state": "Buenos Aires"},
+  {"key": "vale", "first": "Valentina", "last": "Gómez", "email": "valentina.gomez@demo-andromaco.com", "phone": "+54 9 11 4419-7302", "city": "Vicente López", "state": "Buenos Aires"},
+  {"key": "agus", "first": "Agustina", "last": "López", "email": "agustina.lopez@demo-andromaco.com", "phone": "+54 9 351 744-9016", "city": "Córdoba", "state": "Córdoba"}
+ ],
+ "leads": [
+  {"key": "camila", "first": "Camila", "last": "Ruiz", "email": "camila.ruiz@demo-andromaco.com", "city": "Caballito, CABA", "state": "Buenos Aires", "referred_by": "lucia"},
+  {"key": "martina", "first": "Martina", "last": "Díaz", "email": "martina.diaz@demo-andromaco.com", "city": "La Plata", "state": "Buenos Aires", "referred_by": "lucia"},
+  {"key": "julieta", "first": "Julieta", "last": "Sosa", "email": "julieta.sosa@demo-andromaco.com", "city": "Rosario", "state": "Santa Fe", "referred_by": "flor"}
+ ],
+ "members": [
+  {"key": "lucia", "number": "CDG-100245", "code": "LUCIAF25", "enrolled_days_ago": 420, "channel": "Mobile"},
+  {"key": "paula", "number": "CDG-100318", "code": "PAULAA25", "enrolled_days_ago": 300, "channel": "Web"},
+  {"key": "flor", "number": "CDG-100402", "code": "FLORM25", "enrolled_days_ago": 210, "channel": "Store"},
+  {"key": "sofia", "number": "CDG-101877", "code": "SOFIAR26", "enrolled_days_ago": 24, "channel": "Web", "referred_by": "lucia"},
+  {"key": "vale", "number": "CDG-101912", "code": "VALEG26", "enrolled_days_ago": 9, "channel": "Mobile", "referred_by": "lucia"},
+  {"key": "agus", "number": "CDG-101650", "code": "AGUSL26", "enrolled_days_ago": 31, "channel": "Web", "referred_by": "paula"}
+ ],
+ "purchases": {
+  "lucia": [[400, "DG-ULT-50", 1], [330, "DG-SER-AH30", 2], [250, "DG-MIC-200", 3], [180, "DG-SOL-50", 2], [120, "DG-ULT-50", 2], [75, "DG-SER-AH30", 1], [40, "DG-MIC-200", 2], [12, "DG-ULT-50", 1]],
+  "paula": [[290, "DG-MIC-200", 2], [200, "HG-PAS-120", 4], [110, "DG-SER-AH30", 1], [60, "DG-SOL-50", 1]],
+  "flor": [[200, "DG-SOL-50", 1], [90, "DG-MIC-200", 1]],
+  "sofia": [[20, "DG-SER-AH30", 1]],
+  "agus": [[27, "DG-MIC-200", 1], [6, "DG-ULT-50", 1]]
+ },
+ "referrals": [
+  {"advocate": "lucia", "friend": "sofia", "friend_label": "una amiga", "stage": "Friend Completes First Purchase", "status": "Enrolled", "days_ago": 26, "reward_days_ago": 19, "source": "Message", "note": "Lucía compartió su código por WhatsApp. Sofía se registró y compró el Sérum con 20% off."},
+  {"advocate": "lucia", "friend": "vale", "friend_label": "una amiga", "stage": "Friend Signs Up", "status": "Approved", "days_ago": 11, "source": "Social Media", "note": "Invitada por Instagram. Ya es socia; tiene el voucher AMIGA activo sin usar."},
+  {"advocate": "lucia", "friend_lead": "camila", "friend_label": "una amiga", "stage": "Advocate Refers Friend", "status": "New", "days_ago": 4, "source": "Message", "note": "Invitación enviada por WhatsApp; todavía no se registró."},
+  {"advocate": "lucia", "friend_lead": "martina", "friend_label": "una amiga", "stage": "Advocate Refers Friend", "status": "In Review", "days_ago": 2, "source": "Email", "note": "Invitación por email; abrió el mail dos veces."},
+  {"advocate": "paula", "friend": "agus", "friend_label": "una amiga", "stage": "Friend Completes First Purchase", "status": "Enrolled", "days_ago": 33, "reward_days_ago": 26, "source": "Message", "note": "Paula la invitó desde la app. Primera compra: Agua Micelar."},
+  {"advocate": "flor", "friend_lead": "julieta", "friend_label": "una amiga", "stage": "Advocate Refers Friend", "status": "New", "days_ago": 6, "source": "Walk-In", "note": "Florencia le dio el código en la farmacia; pendiente de registro."}
+ ]
+}

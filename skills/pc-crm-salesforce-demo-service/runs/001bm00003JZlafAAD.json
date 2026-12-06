@@ -1,0 +1,302 @@
+{
+ "errors": [],
+ "warnings": [
+  "running user cannot set audit fields (CreatedDate): cases will show \"created today\"; history cases keep their SLA start in the past but CreatedDate/ClosedDate = now",
+  "agent Flavio Nicolas Coulleri has no ServicePlannerUser permission set: Service Assistant will not show on the case for them (users with it: [])",
+  "scenarios not covered: ['whatsapp_bot'] (the base demo has one case per core scenario)"
+ ],
+ "counts": {
+  "Contact": 3,
+  "Entitlement": 1,
+  "QuickText": 1,
+  "Case": 7,
+  "EmailMessage": 3,
+  "CaseComment": 2,
+  "ContactRequest": 1,
+  "Task": 1,
+  "SurveyInvitation": 1,
+  "SurveySubject": 1,
+  "Incident": 1,
+  "CaseRelatedIssue": 2,
+  "Swarm": 1,
+  "SwarmMember": 2
+ },
+ "cases": [
+  {
+   "scenario": "email",
+   "case": "00001129",
+   "status": "Waiting on Customer",
+   "origin": "Email",
+   "created": "2026-11-17T05:57",
+   "closed": null,
+   "milestones": {
+    "completed": [
+     "First Response"
+    ],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "phone_breach",
+   "case": "00001130",
+   "status": "Escalated",
+   "origin": "Phone",
+   "created": "2026-11-17T05:57",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": [
+     "Solution Proposed",
+     "Case Closed"
+    ]
+   }
+  },
+  {
+   "scenario": "web_queue",
+   "case": "00001131",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-11-17T05:57",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "closed",
+   "case": "00001132",
+   "status": "Closed",
+   "origin": "Email",
+   "created": "2026-11-17T05:57",
+   "closed": "2026-11-17T05:58",
+   "milestones": {
+    "completed": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "incident",
+   "case": "00001133",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-11-17T05:57",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00001134",
+   "status": "Closed",
+   "origin": "Chat",
+   "created": "2026-11-17T05:57",
+   "closed": "2026-11-17T05:57",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00001135",
+   "status": "Closed",
+   "origin": "Chat",
+   "created": "2026-11-17T05:57",
+   "closed": "2026-11-17T05:57",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  }
+ ],
+ "agent": "Flavio Nicolas Coulleri",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "service_assistant": false,
+ "links": {
+  "account": "https://pr1792509988154.lightning.force.com/lightning/r/Account/001bm00003JZlafAAD/view",
+  "console": "https://pr1792509988154.lightning.force.com/lightning/app/06mbm00000WWVERAA5",
+  "service_executive_dashboard": "https://pr1792509988154.lightning.force.com/lightning/r/Dashboard/01Zbm00000AexAQEAZ/view",
+  "omni_supervisor": "https://pr1792509988154.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbW5pOnN1cGVydmlzb3JQYW5lbCIsImF0dHJpYnV0ZXMiOnt9LCJzdGF0ZSI6e319",
+  "case_email": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHaAAJ/view",
+  "case_phone_breach": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHbAAJ/view",
+  "case_web_queue": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHcAAJ/view",
+  "callback_request": "https://pr1792509988154.lightning.force.com/lightning/r/ContactRequest/0Tzbm0000000GuPCAU/view",
+  "case_closed": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHdAAJ/view",
+  "csat_invitation": "https://pr1792509988154.lightning.force.com/lightning/r/SurveyInvitation/0Kibm000000BCHBCA4/view",
+  "case_incident": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHeAAJ/view",
+  "case_history_1": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHfAAJ/view",
+  "case_history_2": "https://pr1792509988154.lightning.force.com/lightning/r/Case/500bm00003QqkHgAAJ/view",
+  "entitlement": "https://pr1792509988154.lightning.force.com/lightning/r/Entitlement/550bm00001I0B2FAAV/view",
+  "incident": "https://pr1792509988154.lightning.force.com/lightning/r/Incident/0nybm000000sISzAAM/view",
+  "swarm": "https://pr1792509988154.lightning.force.com/lightning/r/Swarm/0sWbm0000000p0vEAA/view"
+ },
+ "created": [
+  {
+   "obj": "Contact",
+   "id": "003bm00002AyIo5AAF",
+   "label": "contact Quintero"
+  },
+  {
+   "obj": "Contact",
+   "id": "003bm00002AyIo6AAF",
+   "label": "contact Cardona"
+  },
+  {
+   "obj": "Contact",
+   "id": "003bm00002AyIo7AAF",
+   "label": "contact Ruiz"
+  },
+  {
+   "obj": "Entitlement",
+   "id": "550bm00001I0B2FAAV",
+   "label": "entitlement"
+  },
+  {
+   "obj": "QuickText",
+   "id": "574bm0000042ReXAAU",
+   "label": "quicktext Saludo Santa Reyes"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHaAAJ",
+   "label": "case [email] Faltaron cubetas en el pedido semanal de la tienda"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHbAAJ",
+   "label": "case [phone_breach] Pedido en Cali no llegó, llamada con espera de 4 minutos"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHcAAJ",
+   "label": "case [web_queue] Pedido web sin confirmar, zona norte"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHdAAJ",
+   "label": "case [closed] Huevos rotos en la cubeta entregada"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHeAAJ",
+   "label": "case [incident] Mi domicilio de hoy no ha llegado, zona norte"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHfAAJ",
+   "label": "case [history] Cambio de dirección en pedido"
+  },
+  {
+   "obj": "Case",
+   "id": "500bm00003QqkHgAAJ",
+   "label": "case [history] Consulta por tamaños de huevo AA vs A"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02sbm000007LCADAA4",
+   "label": "email 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02sbm000007LCAEAA4",
+   "label": "email 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02sbm000007LCAFAA4",
+   "label": "email 2"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00abm00000Snb9ZAAR",
+   "label": "case comment"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00abm00000Snb9aAAB",
+   "label": "case comment"
+  },
+  {
+   "obj": "ContactRequest",
+   "id": "0Tzbm0000000GuPCAU",
+   "label": "contact request (callback)"
+  },
+  {
+   "obj": "Task",
+   "id": "00Tbm00000JuXeHEAV",
+   "label": "task Llamar a la clienta por CSAT 2/5"
+  },
+  {
+   "obj": "SurveyInvitation",
+   "id": "0Kibm000000BCHBCA4",
+   "label": "survey invitation (CSAT)"
+  },
+  {
+   "obj": "SurveySubject",
+   "id": "0Vkbm0000009St7CAE",
+   "label": "survey subject"
+  },
+  {
+   "obj": "Incident",
+   "id": "0nybm000000sISzAAM",
+   "label": "incident"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLbm000000Ra5pEAC",
+   "label": "incident link [incident]"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLbm000000Ra5qEAC",
+   "label": "incident link [web_queue]"
+  },
+  {
+   "obj": "Swarm",
+   "id": "0sWbm0000000p0vEAA",
+   "label": "swarm"
+  },
+  {
+   "obj": "SwarmMember",
+   "id": "0sRbm0000000AsDEAU",
+   "label": "swarm member Brenda Service"
+  },
+  {
+   "obj": "SwarmMember",
+   "id": "0sRbm0000000AsEEAU",
+   "label": "swarm member Jay Service"
+  }
+ ]
+}

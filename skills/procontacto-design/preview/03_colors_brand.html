@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="03_colors_brand" subtitle="Brand colors — Background, Primary, Secondary, Gradient (90°)" viewport="1280x360" --><html><head><meta charset="utf-8"><title>Brand colors — primary</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:var(--font-sans);min-height:100%}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:100vh}
+  .swatch{display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-size:13px}
+  .swatch .name{font-weight:700;font-size:14px;margin-bottom:2px;letter-spacing:-.005em}
+  .swatch .hex{opacity:.75;font-size:12px;font-family:var(--font-mono)}
+  .swatch .role{font-size:10px;text-transform:uppercase;letter-spacing:.12em;opacity:.6;margin-bottom:6px;font-weight:700}
+  .a{background:#0B0C0E;color:#fff;border-right:1px solid rgba(255,255,255,.08)}
+  .b{background:#0062FF;color:#fff}
+  .c{background:#8F7AFF;color:#0B0C0E}
+  .d{background:linear-gradient(180deg,#0062FF 0%,#8F7AFF 100%);color:#fff}
+</style></head>
+<body><div class="grid">
+  <div class="swatch a"><div class="role">Canvas</div><div class="name">Background</div><div class="hex">#0B0C0E</div></div>
+  <div class="swatch b"><div class="role">Primary</div><div class="name">PC Blue 500</div><div class="hex">#0062FF</div></div>
+  <div class="swatch c"><div class="role">Secondary</div><div class="name">PC Violet 500</div><div class="hex">#8F7AFF</div></div>
+  <div class="swatch d"><div class="role">Brand gradient · 180°</div><div class="name">Blue → Violet</div><div class="hex">#0062FF → #8F7AFF</div></div>
+</div></body></html>

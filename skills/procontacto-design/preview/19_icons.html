@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Icons" subtitle="Funcionales (white) · Referenciales (blue tint)" viewport="700x260" --><html><head><meta charset="utf-8"><title>Icon system</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:var(--font-sans);padding:22px 26px}
+  .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.45);margin-bottom:10px}
+  .row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:#1A1B1E}
+  .ic svg{width:20px;height:20px;stroke-width:1.75}
+  .ic.ref{color:#66ACFF;border-color:rgba(0,98,255,.4);background:rgba(0,98,255,.08)}
+  .ic.fn{color:#fff}
+</style></head><body>
+  <div class="label">Funcionales · stroke 1.75 · Lucide</div>
+  <div class="row">
+    <div class="ic fn"><i data-lucide="menu"></i></div>
+    <div class="ic fn"><i data-lucide="search"></i></div>
+    <div class="ic fn"><i data-lucide="home"></i></div>
+    <div class="ic fn"><i data-lucide="settings"></i></div>
+    <div class="ic fn"><i data-lucide="bell"></i></div>
+    <div class="ic fn"><i data-lucide="user"></i></div>
+    <div class="ic fn"><i data-lucide="more-horizontal"></i></div>
+    <div class="ic fn"><i data-lucide="arrow-right"></i></div>
+    <div class="ic fn"><i data-lucide="plus"></i></div>
+  </div>
+  <div class="label">Referenciales · tinted blue</div>
+  <div class="row">
+    <div class="ic ref"><i data-lucide="target"></i></div>
+    <div class="ic ref"><i data-lucide="clock"></i></div>
+    <div class="ic ref"><i data-lucide="bar-chart-3"></i></div>
+    <div class="ic ref"><i data-lucide="zap"></i></div>
+    <div class="ic ref"><i data-lucide="shield-check"></i></div>
+    <div class="ic ref"><i data-lucide="users"></i></div>
+    <div class="ic ref"><i data-lucide="sparkles"></i></div>
+  </div>
+<script>lucide.createIcons()</script></body></html>

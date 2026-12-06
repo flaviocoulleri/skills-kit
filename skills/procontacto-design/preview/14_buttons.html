@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="14_buttons" subtitle="Pill buttons · 48px · Open Sans 14 Regular · Gradient / Primary / Secondary / Ghost" viewport="1280x380" --><html><head><meta charset="utf-8"><title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:'Open Sans',var(--font-sans);padding:32px}
+  .grid{display:grid;grid-template-columns:140px 1fr;gap:18px 24px;align-items:center;max-width:980px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn{
+    font-family:'Open Sans',var(--font-sans);
+    font-weight:400;
+    font-size:14px;
+    height:48px;
+    padding:0 22px;
+    border-radius:9999px;
+    border:1px solid transparent;
+    cursor:pointer;
+    letter-spacing:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:all .22s cubic-bezier(.2,.8,.2,1);
+    white-space:nowrap;
+  }
+  .grad{background:linear-gradient(90deg,#0062FF,#8F7AFF);color:#fff}
+  .grad:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .pri{background:#0062FF;color:#fff;border-color:#0062FF}
+  .pri:hover{background:#004BDB;border-color:#004BDB}
+  .sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+  .sec:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+  .ghost{background:transparent;color:#fff;border-color:transparent;padding-left:14px;padding-right:14px}
+  .ghost:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55)}
+  .meta{grid-column:1 / -1;font-size:11px;color:rgba(255,255,255,.4);font-family:var(--font-mono);margin-top:4px}
+</style></head><body><div class="grid">
+
+  <div class="label">Gradient CTA</div>
+  <div class="row">
+    <button class="btn grad">Aliados en tu transformación</button>
+    <button class="btn grad">Hablemos</button>
+  </div>
+
+  <div class="label">Primary</div>
+  <div class="row">
+    <button class="btn pri">Hablemos de tu negocio</button>
+    <button class="btn pri">Agendar reunión</button>
+  </div>
+
+  <div class="label">Secondary</div>
+  <div class="row">
+    <button class="btn sec">Ver casos</button>
+    <button class="btn sec">Ver propuesta</button>
+  </div>
+
+  <div class="label">Ghost</div>
+  <div class="row">
+    <button class="btn ghost">Saber más</button>
+    <button class="btn ghost">Descargar PDF</button>
+  </div>
+
+  <div class="meta">All buttons · Open Sans 14px Regular · height 48px · radius 9999 (pill)</div>
+</div></body></html>

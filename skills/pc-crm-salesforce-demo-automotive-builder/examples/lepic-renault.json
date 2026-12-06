@@ -1,0 +1,3207 @@
+{
+ "scenario": "lepic-renault",
+ "description": "Escenario de referencia (corrida real 2026-09-30/10-01): Carlos Páez compra una Renault Duster Iconic 4x4 en Lepic (CABA), entrega un Sandero 2019, service 10.000 km y reemplazo de batería en garantía (detectado por telemetría, con recall de software BMS). Incluye tasación del usado, préstamo Renault Crédit, hogar, términos de garantía y la flota de su estudio (fase flota, opcional). Copiar este archivo como base para una marca nueva.",
+ "anchor": "2026-10-01",
+ "timezone": "America/Argentina/Buenos_Aires",
+ "utc_offset": "-03:00",
+ "constants": {
+  "pricebook": {
+   "soql": "SELECT Id FROM Pricebook2 WHERE IsStandard = true LIMIT 1"
+  },
+  "campaign_web": {
+   "soql": "SELECT Id FROM Campaign WHERE Name = 'Web-to-Lead Campaign' LIMIT 1"
+  },
+  "territory": {
+   "soql": "SELECT Id FROM ServiceTerritory WHERE Name = '*San Francisco' AND IsActive = true LIMIT 1"
+  },
+  "wt_maint": {
+   "soql": "SELECT Id FROM WorkType WHERE Name = 'Maintenance' LIMIT 1"
+  },
+  "wt_batt": {
+   "soql": "SELECT Id FROM WorkType WHERE Name = 'Battery Replacement' LIMIT 1"
+  },
+  "wt_testdrive": {
+   "soql": "SELECT Id FROM WorkType WHERE Name = 'Dealer Visit and Test Drive' LIMIT 1"
+  },
+  "tech_maint": {
+   "soql": "SELECT Id FROM ServiceResource WHERE Name = 'Alan Reed' AND IsActive = true LIMIT 1"
+  },
+  "tech_batt": {
+   "soql": "SELECT Id FROM ServiceResource WHERE Name = 'Harry Long' AND IsActive = true LIMIT 1"
+  },
+  "tech_td": {
+   "soql": "SELECT Id FROM ServiceResource WHERE Name = 'Matthew Parker' AND IsActive = true LIMIT 1"
+  },
+  "uom_km": {
+   "soql": "SELECT Id FROM UnitOfMeasure WHERE UnitCode = 'km' LIMIT 1"
+  },
+  "prt_bundle": {
+   "soql": "SELECT Id FROM ProductRelationshipType WHERE MainProductRoleCat = 'Bundle' AND AssociatedProductRoleCat = 'BundleComponent' LIMIT 1"
+  },
+  "ra_cat_vehicle": {
+   "soql": "SELECT RecordAlertCategoryId FROM RecordAlert WHERE Subject = 'Tire Pressure Imbalance' AND RecordAlertCategoryId != null LIMIT 1",
+   "field": "RecordAlertCategoryId"
+  },
+  "ra_cat_finance": {
+   "soql": "SELECT RecordAlertCategoryId FROM RecordAlert WHERE Subject = 'Past Due Account' AND RecordAlertCategoryId != null LIMIT 1",
+   "field": "RecordAlertCategoryId"
+  },
+  "ra_cat_web": {
+   "soql": "SELECT RecordAlertCategoryId FROM RecordAlert WHERE Subject = 'New Website Activity' AND RecordAlertCategoryId != null LIMIT 1",
+   "field": "RecordAlertCategoryId"
+  },
+  "labor_pbe": {
+   "soql": "SELECT Id FROM PricebookEntry WHERE Product2.Name = 'Labor' AND Pricebook2.IsStandard = true AND IsActive = true LIMIT 1"
+  }
+ },
+ "orgs": {
+  "coworker": {
+   "skip": [
+    "AssetMilestone"
+   ]
+  }
+ },
+ "phases": [
+  {
+   "name": "catalogo",
+   "records": [
+    {
+     "key": "p_new",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "2026 Renault Duster Iconic 1.3 TCe 4x4",
+      "ProductCode": "REN-DUS-26-ICO-4X4",
+      "?Type": "Bundle",
+      "Family": {
+       "$oneOf": [
+        "Product",
+        "None"
+       ]
+      },
+      "IsActive": true,
+      "Description": "Renault Duster nueva generación, versión Iconic 1.3 TCe 4x4.",
+      "?MakeName": "Renault",
+      "?ModelName": "Duster",
+      "?ModelYear": 2026,
+      "?VehicleTrimLevel": "Iconic 1.3 TCe 4x4"
+     }
+    },
+    {
+     "key": "p_used",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "2019 Renault Sandero Stepway 1.6 Intens",
+      "ProductCode": "REN-SST-19-INT",
+      "IsActive": true,
+      "?MakeName": "Renault",
+      "?ModelName": "Sandero Stepway",
+      "?ModelYear": 2019,
+      "?VehicleTrimLevel": "Intens 1.6"
+     }
+    },
+    {
+     "key": "p_alf",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Alfombras de goma a medida - Renault Duster",
+      "ProductCode": "REN-ACC-DUS-ALF",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_bar",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Barras de techo transversales - Renault Duster",
+      "ProductCode": "REN-ACC-DUS-BAR",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_car",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Protector de cárter - Renault Duster 4x4",
+      "ProductCode": "REN-ACC-DUS-CAR",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_cgi",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Cargador inalámbrico para celular - Renault Duster",
+      "ProductCode": "REN-ACC-DUS-CGI",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_eng",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Enganche de remolque desmontable - Renault Duster",
+      "ProductCode": "REN-ACC-DUS-ENG",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_est",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Estribos laterales - Renault Duster",
+      "ProductCode": "REN-ACC-DUS-EST",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_pbi",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Portabicicletas de techo - Renault",
+      "ProductCode": "REN-ACC-PBI",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_k10",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Kit service 10.000 km - Duster 1.3 TCe",
+      "ProductCode": "REN-REP-DUS-K10",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_fha",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Filtro de habitáculo - Renault Duster",
+      "ProductCode": "REN-REP-DUS-FHA",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_bat",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Batería AGM 12V 70Ah Start&Stop - Renault",
+      "ProductCode": "REN-REP-BAT-AGM70",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_asist",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Renault Assistance - Asistencia en ruta 24 h",
+      "ProductCode": "REN-SRV-ASIST-24H",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_conn",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "My Renault Servicios Conectados - 1 año",
+      "ProductCode": "REN-SRV-CONN-1A",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "p_plan",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Plan prepago de services 20k/30k/40k - Duster",
+      "ProductCode": "REN-SRV-PLAN-3S",
+      "IsActive": true
+     }
+    },
+    {
+     "key": "cs_fault_bat",
+     "sobject": "CodeSet",
+     "optional": true,
+     "fields": {
+      "Name": "Batería AGM 12V: degradación prematura de SOH",
+      "Code": "FLT-REN-BAT-012",
+      "CodeSetType": "Product Fault Code",
+      "IsActive": true,
+      "IsCustomCode": true,
+      "CodeDescription": "SOH de la batería AGM por debajo del 70% antes de los 20.000 km. Deshabilita el Start&Stop."
+     }
+    },
+    {
+     "key": "cs_fault_bms",
+     "sobject": "CodeSet",
+     "optional": true,
+     "fields": {
+      "Name": "BMS Start&Stop: calibración de software desactualizada",
+      "Code": "FLT-REN-BMS-021",
+      "CodeSetType": "Product Fault Code",
+      "IsActive": true,
+      "IsCustomCode": true,
+      "CodeDescription": "La calibración del módulo BMS carga la batería AGM por encima de lo recomendado. Se corrige con la actualización de la campaña RA-2026-14."
+     }
+    },
+    {
+     "key": "pfc_bat",
+     "sobject": "ProductFaultCode",
+     "optional": true,
+     "fields": {
+      "FaultCodeId": "@cs_fault_bat",
+      "ProductId": "@p_bat"
+     }
+    },
+    {
+     "key": "pfc_bms",
+     "sobject": "ProductFaultCode",
+     "optional": true,
+     "fields": {
+      "FaultCodeId": "@cs_fault_bms",
+      "ProductId": "@p_new"
+     }
+    },
+    {
+     "key": "wt_std",
+     "sobject": "WarrantyTerm",
+     "optional": true,
+     "fields": {
+      "WarrantyTermName": "Garantía de fábrica Renault - 3 años / 100.000 km",
+      "Code": "REN-WT-STD-3A",
+      "WarrantyType": "Standard",
+      "IsActive": true,
+      "Pricebook2Id": "$c:pricebook",
+      "WarrantyDuration": 3,
+      "WarrantyUnitOfTime": "Years",
+      "EffectiveStartDate": "Install Date",
+      "PartsCovered": 100,
+      "PartsCoveredDuration": 3,
+      "PartsCoveredUnitOfTime": "Years",
+      "LaborCovered": 100,
+      "LaborCoveredDuration": 3,
+      "LaborCoveredUnitOfTime": "Years",
+      "UsageCovered": 100000,
+      "?UsageCoveredUomId": "$c:uom_km",
+      "IsTransferable": true,
+      "Description": "Garantía de fábrica para Renault 0 km: piezas y mano de obra al 100% durante 3 años o 100.000 km, lo que ocurra primero.",
+      "Exclusions": "Desgaste normal (pastillas, discos, cubiertas, escobillas, kits de service), accidentes, uso indebido y accesorios no originales."
+     }
+    },
+    {
+     "key": "wt_bat",
+     "sobject": "WarrantyTerm",
+     "optional": true,
+     "fields": {
+      "WarrantyTermName": "Garantía de batería 12V Renault - 2 años",
+      "Code": "REN-WT-BAT-2A",
+      "WarrantyType": "Standard",
+      "IsActive": true,
+      "Pricebook2Id": "$c:pricebook",
+      "WarrantyDuration": 2,
+      "WarrantyUnitOfTime": "Years",
+      "EffectiveStartDate": "Install Date",
+      "PartsCovered": 100,
+      "PartsCoveredDuration": 2,
+      "PartsCoveredUnitOfTime": "Years",
+      "LaborCovered": 100,
+      "LaborCoveredDuration": 2,
+      "LaborCoveredUnitOfTime": "Years",
+      "ExchangeType": "Advance Exchange",
+      "Description": "Reemplazo sin cargo de la batería original si el SOH cae por debajo del 70% en los primeros 2 años."
+     }
+    },
+    {
+     "key": "wt_ext",
+     "sobject": "WarrantyTerm",
+     "optional": true,
+     "fields": {
+      "WarrantyTermName": "Garantía extendida Renault +2 años - 5 años / 150.000 km",
+      "Code": "REN-WT-EXT-5A",
+      "WarrantyType": "Repair",
+      "IsActive": true,
+      "Pricebook2Id": "$c:pricebook",
+      "WarrantyDuration": 5,
+      "WarrantyUnitOfTime": "Years",
+      "EffectiveStartDate": "Purchase Date",
+      "PartsCovered": 100,
+      "PartsCoveredDuration": 5,
+      "PartsCoveredUnitOfTime": "Years",
+      "LaborCovered": 80,
+      "LaborCoveredDuration": 5,
+      "LaborCoveredUnitOfTime": "Years",
+      "UsageCovered": 150000,
+      "?UsageCoveredUomId": "$c:uom_km",
+      "IsTransferable": true,
+      "Description": "Extiende la cobertura de motor, caja, tracción 4x4 y electrónica hasta 5 años o 150.000 km. Precio USD 1.150."
+     }
+    },
+    {
+     "key": "pwt_std",
+     "sobject": "ProductWarrantyTerm",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_std",
+      "CoveredProductId": "@p_new"
+     }
+    },
+    {
+     "key": "pwt_ext",
+     "sobject": "ProductWarrantyTerm",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_ext",
+      "CoveredProductId": "@p_new"
+     }
+    },
+    {
+     "key": "pwt_bat",
+     "sobject": "ProductWarrantyTerm",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_bat",
+      "CoveredProductId": "@p_bat"
+     }
+    },
+    {
+     "key": "wtc_bat",
+     "sobject": "WarrantyTermCoverage",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_std",
+      "ProductPartId": "@p_bat",
+      "CoveredCodeId": "@cs_fault_bat",
+      "IsExcluded": false
+     }
+    },
+    {
+     "key": "wtc_bms",
+     "sobject": "WarrantyTermCoverage",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_std",
+      "ProductPartId": "@p_new",
+      "CoveredCodeId": "@cs_fault_bms",
+      "IsExcluded": false
+     }
+    },
+    {
+     "key": "wtc_k10",
+     "sobject": "WarrantyTermCoverage",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_std",
+      "ProductPartId": "@p_k10",
+      "IsExcluded": true
+     }
+    },
+    {
+     "key": "wtc_fha",
+     "sobject": "WarrantyTermCoverage",
+     "optional": true,
+     "fields": {
+      "WarrantyTermId": "@wt_std",
+      "ProductPartId": "@p_fha",
+      "IsExcluded": true
+     }
+    },
+    {
+     "key": "pbe_new",
+     "sobject": "PricebookEntry",
+     "match": "SELECT Id FROM PricebookEntry WHERE Pricebook2Id = '$c:pricebook' AND Product2Id = @p_new",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_new",
+      "UnitPrice": 32500,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_used",
+     "sobject": "PricebookEntry",
+     "match": "SELECT Id FROM PricebookEntry WHERE Pricebook2Id = '$c:pricebook' AND Product2Id = @p_used",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_used",
+      "UnitPrice": 9800,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_alf",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_alf",
+      "UnitPrice": 95,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_bar",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_bar",
+      "UnitPrice": 320,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_eng",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_eng",
+      "UnitPrice": 450,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_est",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_est",
+      "UnitPrice": 410,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_k10",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_k10",
+      "UnitPrice": 180,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_fha",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_fha",
+      "UnitPrice": 35,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_bat",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_bat",
+      "UnitPrice": 260,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_asist",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_asist",
+      "UnitPrice": 0,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_conn",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_conn",
+      "UnitPrice": 0,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "pbe_plan",
+     "sobject": "PricebookEntry",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_plan",
+      "UnitPrice": 750,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "vd_new",
+     "sobject": "VehicleDefinition",
+     "fields": {
+      "Name": "2026 Renault Duster Iconic 1.3 TCe 4x4",
+      "ProductId": "@p_new",
+      "VehicleClass": "SUV",
+      "ModelCode": "HJD-ICO-4X4",
+      "VariantName": "Iconic 1.3 TCe 4x4",
+      "BodyType": "SUV 5 puertas",
+      "FuelType": "Gasoline",
+      "DrivetrainType": "AWD",
+      "TransmissionType": "Manual",
+      "DoorCount": 5,
+      "EngineName": "1.3 TCe Turbo",
+      "EngineCubicCapacity": "1332 cc",
+      "FuelTankCapacity": "50 L",
+      "Length": "4343 mm",
+      "Width": "1813 mm",
+      "Height": "1656 mm"
+     }
+    },
+    {
+     "key": "vd_used",
+     "sobject": "VehicleDefinition",
+     "fields": {
+      "Name": "2019 Renault Sandero Stepway 1.6 Intens",
+      "ProductId": "@p_used",
+      "VehicleClass": "Hatchback",
+      "ModelCode": "B8S-INT",
+      "VariantName": "Intens 1.6 16v",
+      "BodyType": "Hatchback 5 puertas",
+      "FuelType": "Gasoline",
+      "DrivetrainType": "FWD",
+      "TransmissionType": "Manual",
+      "DoorCount": 5,
+      "EngineName": "1.6 16v SCe"
+     }
+    }
+   ]
+  },
+  {
+   "name": "cliente",
+   "records": [
+    {
+     "key": "dealer",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Dealer",
+        "$rt:Account.SDO_Account_Simple"
+       ]
+      },
+      "Name": "Lepic S.A. - Renault Buenos Aires",
+      "BillingStreet": "Av. Montes de Oca 1102",
+      "BillingCity": "Buenos Aires",
+      "BillingPostalCode": "C1270AAY",
+      "BillingCountryCode": "AR",
+      "Phone": "+54 11 4136-1100",
+      "Website": "https://www.lepic.com.ar/renault-buenosaires/",
+      "?AutoIDO_Dealer_Status__c": "Active - Flagship",
+      "Description": "Concesionario oficial Renault en CABA (Barracas, Boedo y Parque Patricios). Ventas 0 km, usados, Plan Rombo y postventa Lepic Care Service."
+     }
+    },
+    {
+     "key": "pa",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Consumer",
+        "$rt:Account.PersonAccount"
+       ]
+      },
+      "Salutation": "Mr.",
+      "FirstName": "Carlos",
+      "LastName": "Páez",
+      "PersonEmail": "carlos.paez@example.com",
+      "PersonMobilePhone": "+54 9 11 5832-4417",
+      "Phone": "+54 11 4302-7718",
+      "PersonTitle": "Ingeniero civil",
+      "PersonBirthdate": "1984-03-12",
+      "PersonLeadSource": "Website",
+      "PersonMailingStreet": "Av. Caseros 3120, Piso 4 B",
+      "PersonMailingCity": "Buenos Aires",
+      "PersonMailingPostalCode": "C1264AAR",
+      "PersonMailingCountryCode": "AR",
+      "BillingStreet": "Av. Caseros 3120, Piso 4 B",
+      "BillingCity": "Buenos Aires",
+      "BillingPostalCode": "C1264AAR",
+      "BillingCountryCode": "AR",
+      "?Auto_IDO_Customer_Status__c": "Customer",
+      "?AutoIDO_Golden_Record__c": true,
+      "?AutoIDO_Golden_Record__pc": true,
+      "Description": "Cliente de Lepic desde 2019 (Sandero Stepway). Renovó por una Duster Iconic 4x4 para viajes familiares; entregó el Sandero en parte de pago.",
+      "?SDO_Cust360_Id__pc": "C360-AR-0048217",
+      "?blng__CustomerProfileId__c": "CP-AR-0048217",
+      "?SDO_Cust360_Metric1__pc": "Gold",
+      "?SDO_Cust360_Metric2__pc": "SUV Familiar - Particular",
+      "?Auto_Cust360_Purchase_Score__pc": 84,
+      "?Auto_Cust360_Engagement_Score__pc": 77,
+      "?Auto_Cust360_Metric3__pc": "USD 36,300",
+      "?SDO_Cust360_CSAT__pc": 92,
+      "?SDO_Cust360_ChurnRisk__pc": 12,
+      "?SDO_Cust360_Contact_Picture_URL__pc": "/resource/1788315088000/hombre1"
+     }
+    },
+    {
+     "key": "spouse",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Consumer",
+        "$rt:Account.PersonAccount"
+       ]
+      },
+      "Salutation": "Mrs.",
+      "FirstName": "Laura",
+      "LastName": "Méndez",
+      "PersonEmail": "laura.mendez@example.com",
+      "PersonMobilePhone": "+54 9 11 6120-3348",
+      "PersonTitle": "Arquitecta",
+      "PersonMailingStreet": "Av. Caseros 3120, Piso 4 B",
+      "PersonMailingCity": "Buenos Aires",
+      "PersonMailingPostalCode": "C1264AAR",
+      "PersonMailingCountryCode": "AR",
+      "?Auto_IDO_Customer_Status__c": "Customer",
+      "Description": "Esposa de Carlos Páez. Maneja la Duster en la semana."
+     }
+    },
+    {
+     "key": "c_sales",
+     "sobject": "Contact",
+     "fields": {
+      "AccountId": "@dealer",
+      "Salutation": "Mr.",
+      "FirstName": "Martín",
+      "LastName": "Rodríguez",
+      "Title": "Asesor comercial 0 km",
+      "Department": "Ventas",
+      "Email": "martin.rodriguez@lepic.example.com",
+      "Phone": "+54 11 4136-1112"
+     }
+    },
+    {
+     "key": "c_service",
+     "sobject": "Contact",
+     "fields": {
+      "AccountId": "@dealer",
+      "Salutation": "Ms.",
+      "FirstName": "Sofía",
+      "LastName": "Benítez",
+      "Title": "Asesora de servicio - Lepic Care Service",
+      "Department": "Postventa",
+      "Email": "sofia.benitez@lepic.example.com",
+      "Phone": "+54 11 4136-1130"
+     }
+    },
+    {
+     "key": "c_fi",
+     "sobject": "Contact",
+     "fields": {
+      "AccountId": "@dealer",
+      "Salutation": "Mr.",
+      "FirstName": "Diego",
+      "LastName": "Ferrari",
+      "Title": "F&I - Financiación Renault Crédit",
+      "Department": "Financiación",
+      "Email": "diego.ferrari@lepic.example.com",
+      "Phone": "+54 11 4136-1145"
+     }
+    },
+    {
+     "key": "acr_spouse",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@pa",
+      "ContactId": "@spouse.PersonContactId",
+      "Roles": {
+       "$oneOf": [
+        "Occasional Driver",
+        "Other"
+       ]
+      },
+      "IsActive": true,
+      "StartDate": "$d:-68"
+     }
+    },
+    {
+     "key": "acr_sales",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@pa",
+      "ContactId": "@c_sales",
+      "Roles": {
+       "$oneOf": [
+        "Sales Rep",
+        "Other"
+       ]
+      },
+      "IsActive": true,
+      "StartDate": "$d:-113"
+     }
+    },
+    {
+     "key": "acr_service",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@pa",
+      "ContactId": "@c_service",
+      "Roles": {
+       "$oneOf": [
+        "Service Manager",
+        "Other"
+       ]
+      },
+      "IsActive": true,
+      "StartDate": "$d:-68"
+     }
+    },
+    {
+     "key": "acr_fi",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@pa",
+      "ContactId": "@c_fi",
+      "Roles": {
+       "$oneOf": [
+        "F&I Manager",
+        "Other"
+       ]
+      },
+      "IsActive": true,
+      "StartDate": "$d:-83"
+     }
+    },
+    {
+     "key": "household",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Household",
+        "$rt:Account.SDO_Account_Simple"
+       ]
+      },
+      "Name": "Hogar Páez Méndez",
+      "BillingStreet": "Av. Caseros 3120, Piso 4 B",
+      "BillingCity": "Buenos Aires",
+      "BillingPostalCode": "C1264AAR",
+      "BillingCountryCode": "AR",
+      "Phone": "+54 11 4302-7718",
+      "Description": "Hogar de Carlos Páez y Laura Méndez. Dos autos Renault en la historia (Sandero 2019 entregado en parte de pago, Duster 2026 actual). Laura maneja en la semana; Carlos en viajes."
+     }
+    },
+    {
+     "key": "acr_hh_pa",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@household",
+      "ContactId": "@pa.PersonContactId",
+      "Roles": "Owner;Primary Driver;Decision Maker",
+      "?IsPrimaryMember": true,
+      "?IsIncludedInGroup": true,
+      "IsActive": true,
+      "StartDate": "$d:-2650"
+     }
+    },
+    {
+     "key": "acr_hh_sp",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@household",
+      "ContactId": "@spouse.PersonContactId",
+      "Roles": {
+       "$oneOf": [
+        "Occasional Driver",
+        "Other"
+       ]
+      },
+      "?IsIncludedInGroup": true,
+      "IsActive": true,
+      "StartDate": "$d:-2650"
+     }
+    },
+    {
+     "key": "prg",
+     "sobject": "PartyRelationshipGroup",
+     "optional": true,
+     "fields": {
+      "Name": "Hogar Páez Méndez",
+      "AccountId": "@household",
+      "Type": "Household",
+      "Subtype": "Nuclear Household",
+      "Category": "Staying under same roof",
+      "Status": "Active",
+      "GroupSize": 2,
+      "StartDate": "$d:-2650",
+      "PrimaryStreet": "Av. Caseros 3120, Piso 4 B",
+      "PrimaryCity": "Buenos Aires",
+      "PrimaryPostalCode": "C1264AAR",
+      "PrimaryCountryCode": "AR",
+      "GroupIncome": 78000,
+      "LifetimeVehPurchaseCount": 2,
+      "LifetimeVehPurchaseValue": 47300,
+      "LifetimeAcsryPurchaseValue": 1185,
+      "LifetimeSvcPurchaseCount": 7,
+      "Description": "Hogar con 2 conductores. Cliente Lepic desde 2019. Interés abierto: garantía extendida y pack de accesorios."
+     }
+    },
+    {
+     "key": "ra_web",
+     "sobject": "RecordAlert",
+     "optional": true,
+     "fields": {
+      "WhatId": "@pa",
+      "Subject": "Actividad web: miró garantía extendida y portabicicletas",
+      "Description": "Visitó 3 veces la página de garantía extendida Renault +2 años y el portabicicletas de techo en los últimos 7 días.",
+      "Severity": "Info",
+      "IsActive": true,
+      "EffectiveDate": "$dt:-3@10:00",
+      "ValidUntilDate": "$dt:+27@23:00",
+      "?RecordAlertCategoryId": "$c:ra_cat_web"
+     }
+    },
+    {
+     "key": "lead",
+     "sobject": "Lead",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Lead.AutoIDO_Automotive_Lead",
+        "$rt:Lead.SDO_Lead_Default"
+       ]
+      },
+      "FirstName": "Carlos",
+      "LastName": "Páez",
+      "Company": "Particular",
+      "Email": "carlos.paez@example.com",
+      "MobilePhone": "+54 9 11 5832-4417",
+      "City": "Buenos Aires",
+      "CountryCode": "AR",
+      "LeadSource": "Website",
+      "Status": "Qualified",
+      "Rating": "Hot",
+      "Description": "Formulario 'Solicitar un test drive' en lepic.com.ar: busca una SUV 4x4 familiar y entrega un Sandero Stepway 2019 en parte de pago.",
+      "?Make__c": "Renault",
+      "?Model__c": "Duster",
+      "?Year__c": "2026",
+      "?Trim__c": "Iconic 1.3 TCe 4x4",
+      "?Trade_In_Make__c": "Renault",
+      "?Trade_In_Model__c": "Sandero Stepway",
+      "?Trade_In_Year__c": "2019",
+      "?Mileage__c": 68400,
+      "?Marca_trade_in__c": "Renault",
+      "?Modelo_trade_in__c": "Sandero Stepway 1.6 Intens",
+      "?Anio_trade_in__c": 2019,
+      "?Valor_aproximado_del_trade_in__c": 9800,
+      "?Competitor_Make__c": "Toyota",
+      "?Competitor_Model__c": "Corolla Cross",
+      "?Next_Best_Action__c": "Agendar test drive y tasar el Sandero el mismo día."
+     }
+    },
+    {
+     "key": "cm",
+     "sobject": "CampaignMember",
+     "match": "SELECT Id FROM CampaignMember WHERE LeadId = @lead AND CampaignId = '$c:campaign_web'",
+     "fields": {
+      "CampaignId": "$c:campaign_web",
+      "LeadId": "@lead",
+      "Status": "Responded"
+     }
+    },
+    {
+     "key": "t_lead1",
+     "sobject": "Task",
+     "fields": {
+      "WhoId": "@lead",
+      "Subject": "Consulta web: solicitud de test drive Duster",
+      "Type": "Email",
+      "Status": "Completed",
+      "ActivityDate": "$d:-113"
+     }
+    },
+    {
+     "key": "t_lead2",
+     "sobject": "Task",
+     "fields": {
+      "WhoId": "@lead",
+      "Subject": "Llamada de calificación con Carlos",
+      "Type": "Call",
+      "Status": "Completed",
+      "ActivityDate": "$d:-112",
+      "Description": "Presupuesto USD 23.000 + usado. Compara con Corolla Cross."
+     }
+    },
+    {
+     "key": "t_acc1",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@pa",
+      "Subject": "Encuesta de satisfacción de entrega (NPS 10)",
+      "Type": "Email",
+      "Status": "Completed",
+      "ActivityDate": "$d:-61"
+     }
+    },
+    {
+     "key": "t_acc2",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@pa",
+      "Subject": "Seguimiento: garantía extendida y accesorios",
+      "Type": "Call",
+      "Status": "Not Started",
+      "ActivityDate": "$d:+7"
+     }
+    }
+   ]
+  },
+  {
+   "name": "venta",
+   "records": [
+    {
+     "key": "opp_won",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Carlos Páez - 2026 Renault Duster Iconic 4x4",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "StageName": "Closed Won",
+      "CloseDate": "$d:-78",
+      "Type": "New Business",
+      "LeadSource": "Website",
+      "Pricebook2Id": "$c:pricebook",
+      "NextStep": "Postventa: reemplazo de batería en garantía; ofrecer accesorios y garantía extendida.",
+      "Description": "Duster Iconic 0 km Gris Cassiopée. Toma de usado: Sandero Stepway 2019 por USD 9.800. Saldo 50% contado / 50% Renault Crédit 24 cuotas.",
+      "?Marca_trade_in__c": "Renault",
+      "?Modelo_trade_in__c": "Sandero Stepway 1.6 Intens",
+      "?A_o_trade_in__c": 2019,
+      "?Valor_aproximado_del_trade_in__c": 9800
+     }
+    },
+    {
+     "key": "opp_acc",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Carlos Páez - Pack accesorios Duster",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "StageName": {
+       "$oneOf": [
+        "Propuesta/Cotización",
+        "Proposal/Quote"
+       ]
+      },
+      "CloseDate": "$d:+30",
+      "Type": "Add-On Business",
+      "LeadSource": "Website",
+      "Pricebook2Id": "$c:pricebook",
+      "NextStep": "Enviar cotización con instalación incluida."
+     }
+    },
+    {
+     "key": "opp_gext",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Carlos Páez - Garantía extendida +2 años y plan de mantenimiento",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "StageName": {
+       "$oneOf": [
+        "Negociación",
+        "Negotiation"
+       ]
+      },
+      "CloseDate": "$d:+45",
+      "Type": "Services",
+      "LeadSource": "Website",
+      "Pricebook2Id": "$c:pricebook",
+      "NextStep": "Cerrar 10% de descuento por pago contado."
+     }
+    },
+    {
+     "key": "oli_new",
+     "sobject": "OpportunityLineItem",
+     "fields": {
+      "OpportunityId": "@opp_won",
+      "PricebookEntryId": "@pbe_new",
+      "Quantity": 1,
+      "UnitPrice": 32500,
+      "Description": "VIN 93YHSR2P5TJ482917 - Gris Cassiopée"
+     }
+    },
+    {
+     "key": "oli_bar",
+     "sobject": "OpportunityLineItem",
+     "fields": {
+      "OpportunityId": "@opp_acc",
+      "PricebookEntryId": "@pbe_bar",
+      "Quantity": 1,
+      "UnitPrice": 320
+     }
+    },
+    {
+     "key": "oli_eng",
+     "sobject": "OpportunityLineItem",
+     "fields": {
+      "OpportunityId": "@opp_acc",
+      "PricebookEntryId": "@pbe_eng",
+      "Quantity": 1,
+      "UnitPrice": 450
+     }
+    },
+    {
+     "key": "oli_est",
+     "sobject": "OpportunityLineItem",
+     "fields": {
+      "OpportunityId": "@opp_acc",
+      "PricebookEntryId": "@pbe_est",
+      "Quantity": 1,
+      "UnitPrice": 410
+     }
+    },
+    {
+     "key": "quote",
+     "sobject": "Quote",
+     "fields": {
+      "Name": "Cotización - 2026 Renault Duster Iconic 4x4",
+      "OpportunityId": "@opp_won",
+      "Pricebook2Id": "$c:pricebook",
+      "Status": "Accepted",
+      "ExpirationDate": "$d:+30",
+      "ContactId": "@pa.PersonContactId",
+      "Email": "carlos.paez@example.com",
+      "QuoteToName": "Carlos Páez",
+      "BillingName": "Carlos Páez",
+      "BillingStreet": "Av. Caseros 3120, Piso 4 B",
+      "BillingCity": "Buenos Aires",
+      "BillingCountryCode": "AR",
+      "Description": "Duster Iconic 0 km. Toma de usado Sandero 2019 por USD 9.800."
+     }
+    },
+    {
+     "key": "qli_new",
+     "sobject": "QuoteLineItem",
+     "fields": {
+      "QuoteId": "@quote",
+      "PricebookEntryId": "@pbe_new",
+      "Product2Id": "@p_new",
+      "Quantity": 1,
+      "UnitPrice": 32500
+     }
+    },
+    {
+     "key": "opp_sync",
+     "sobject": "Opportunity",
+     "update": "@opp_won",
+     "fields": {
+      "SyncedQuoteId": "@quote"
+     }
+    },
+    {
+     "key": "ctr_venta",
+     "sobject": "Contract",
+     "fields": {
+      "AccountId": "@pa",
+      "StartDate": "$d:-78",
+      "ContractTerm": 1,
+      "Status": "Draft",
+      "CustomerSignedId": "@pa.PersonContactId",
+      "CustomerSignedDate": "$d:-78",
+      "CustomerSignedTitle": "Titular",
+      "CompanySignedId": "$me",
+      "CompanySignedDate": "$d:-78",
+      "BillingCountryCode": "AR",
+      "Description": "Boleto de compraventa - Renault Duster Iconic 4x4 0 km por USD 32.500. Toma de usado: Sandero Stepway 2019 por USD 9.800.",
+      "SpecialTerms": "Entrega con patentamiento incluido. Alfombras bonificadas."
+     },
+     "then": [
+      {
+       "Status": "Activated"
+      }
+     ]
+    },
+    {
+     "key": "ctr_credito",
+     "sobject": "Contract",
+     "fields": {
+      "AccountId": "@pa",
+      "StartDate": "$d:-78",
+      "ContractTerm": 24,
+      "Status": "Draft",
+      "CustomerSignedId": "@pa.PersonContactId",
+      "CustomerSignedDate": "$d:-83",
+      "CustomerSignedTitle": "Titular",
+      "CompanySignedId": "$me",
+      "CompanySignedDate": "$d:-83",
+      "BillingCountryCode": "AR",
+      "Description": "Financiación Renault Crédit - préstamo prendario por USD 11.350 en 24 cuotas fijas."
+     },
+     "then": [
+      {
+       "Status": "Activated"
+      }
+     ]
+    },
+    {
+     "key": "ctr_gext",
+     "sobject": "Contract",
+     "fields": {
+      "AccountId": "@pa",
+      "StartDate": "$d:+1028",
+      "ContractTerm": 24,
+      "Status": "Draft",
+      "BillingCountryCode": "AR",
+      "Description": "Garantía extendida Renault +2 años (propuesta): 5 años / 150.000 km. USD 1.150."
+     },
+     "then": [
+      {
+       "Status": {
+        "$oneOf": [
+         "Negotiating",
+         "In Approval Process"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "fa_loan",
+     "sobject": "FinancialAccount",
+     "optional": true,
+     "fields": {
+      "Name": "Carlos Páez - Renault Crédit Duster Iconic 4x4 (24 cuotas)",
+      "FinancialAccountNumber": "RCB-AR-26-0482917",
+      "Type": "Automotive Loan",
+      "Status": "Active",
+      "ProductId": "@p_new",
+      "PrincipalAmount": 11350,
+      "DownPaymentAmount": 11350,
+      "Term": 24,
+      "RemainingDuration": 22,
+      "InterestRate": 8.9,
+      "InterestType": "Fixed",
+      "OpeningDate": "$d:-78",
+      "MaturityDate": "$d:+652",
+      "PaymentDueDate": "$d:+12",
+      "AmountDue": 517,
+      "AmountPastDue": 0,
+      "DaysPastDue": 0,
+      "TotalOutstandingAmount": 10480,
+      "PrincipalPaidYearToDate": 870,
+      "InterestPaidYearToDate": 164,
+      "InsurancePaidYearToDate": 96,
+      "IsManaged": true,
+      "SourceSystemIdentifier": "RCI-AR-0482917"
+     }
+    },
+    {
+     "key": "fap_owner",
+     "sobject": "FinancialAccountParty",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "Role": "Owner",
+      "RoleStartDate": "$d:-78"
+     }
+    },
+    {
+     "key": "fap_driver",
+     "sobject": "FinancialAccountParty",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "AccountId": "@spouse",
+      "ContactId": "@spouse.PersonContactId",
+      "Role": "Driver",
+      "RoleStartDate": "$d:-68"
+     }
+    },
+    {
+     "key": "fab_principal",
+     "sobject": "FinancialAccountBalance",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Type": "Principal Balance",
+      "Amount": 10480,
+      "BalanceAsOfDate": "$dt:-18@10:00"
+     }
+    },
+    {
+     "key": "fab_total",
+     "sobject": "FinancialAccountBalance",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Type": "Total Balance",
+      "Amount": 11374,
+      "BalanceAsOfDate": "$dt:-18@10:00"
+     }
+    },
+    {
+     "key": "fat_disb",
+     "sobject": "FinancialAccountTransaction",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Amount": 11350,
+      "TransactionDate": "$dt:-78@11:00",
+      "PostedDate": "$dt:-78@11:00",
+      "DebitCreditIndicator": "Debit",
+      "Status": "Booked",
+      "TransactionCode": "DESEMB",
+      "Description": "Desembolso del préstamo prendario Renault Crédit"
+     }
+    },
+    {
+     "key": "fat_c1",
+     "sobject": "FinancialAccountTransaction",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Amount": 517,
+      "TransactionDate": "$dt:-48@08:00",
+      "PostedDate": "$dt:-48@08:00",
+      "DebitCreditIndicator": "Credit",
+      "Status": "Booked",
+      "TransactionCode": "CUOTA",
+      "Description": "Cuota 1/24 - débito automático"
+     }
+    },
+    {
+     "key": "fat_c2",
+     "sobject": "FinancialAccountTransaction",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Amount": 517,
+      "TransactionDate": "$dt:-18@08:00",
+      "PostedDate": "$dt:-18@08:00",
+      "DebitCreditIndicator": "Credit",
+      "Status": "Booked",
+      "TransactionCode": "CUOTA",
+      "Description": "Cuota 2/24 - débito automático"
+     }
+    },
+    {
+     "key": "fat_c3",
+     "sobject": "FinancialAccountTransaction",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Amount": 517,
+      "TransactionDate": "$dt:+12@08:00",
+      "DebitCreditIndicator": "Credit",
+      "Status": "Pending",
+      "TransactionCode": "CUOTA",
+      "Description": "Cuota 3/24 - débito automático programado"
+     }
+    },
+    {
+     "key": "fam_lien",
+     "sobject": "FinancialAccountMilestone",
+     "optional": true,
+     "fields": {
+      "FinancialAccountId": "@fa_loan",
+      "Name": "Prenda inscripta en el Registro Automotor a favor de Renault Crédit",
+      "UsageType": "Automotive",
+      "MilestoneDate": "$d:-75",
+      "MilestoneType": "Title Transferred",
+      "Stage": "Active",
+      "Description": "Título a nombre del cliente con prenda en primer grado hasta la cancelación."
+     }
+    },
+    {
+     "key": "ra_fa",
+     "sobject": "RecordAlert",
+     "optional": true,
+     "fields": {
+      "WhatId": "@fa_loan",
+      "Subject": "Próxima cuota Renault Crédit: USD 517 en 12 días",
+      "Description": "Cuota 3/24 con débito automático. Al día: 0 días de atraso. Ofrecer cancelación anticipada o seguro de cuota.",
+      "Severity": "Info",
+      "IsActive": true,
+      "EffectiveDate": "$dt:-2@09:00",
+      "ValidUntilDate": "$dt:+12@23:00",
+      "?RecordAlertCategoryId": "$c:ra_cat_finance"
+     }
+    },
+    {
+     "key": "f_buyers",
+     "sobject": "ContentVersion",
+     "fields": {
+      "Title": "Buyer's Order - Renault Duster Iconic 4x4",
+      "PathOnClient": "Buyers_Order_Duster.txt",
+      "FirstPublishLocationId": "@opp_won",
+      "VersionData": "BOLETO DE COMPRAVENTA - LEPIC S.A.\nComprador: Carlos Páez\nUnidad: Renault Duster Iconic 1.3 TCe 4x4 0 km - VIN 93YHSR2P5TJ482917\nPrecio: USD 32.500\nToma de usado: Sandero Stepway 2019 - USD 9.800\n"
+     }
+    },
+    {
+     "key": "t_opp1",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_won",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Test drive + tasación del Sandero",
+      "Type": "Meeting",
+      "Status": "Completed",
+      "ActivityDate": "$d:-103"
+     }
+    },
+    {
+     "key": "t_opp2",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_won",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Firma de boleto de compraventa",
+      "Type": "Meeting",
+      "Status": "Completed",
+      "ActivityDate": "$d:-78"
+     }
+    },
+    {
+     "key": "t_opp3",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_acc",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Enviar cotización del pack de accesorios",
+      "Type": "Email",
+      "Status": "Not Started",
+      "Priority": "High",
+      "ActivityDate": "$d:-2",
+      "Description": "Vencida: Carlos la pidió por chat."
+     }
+    }
+   ]
+  },
+  {
+   "name": "vehiculo",
+   "records": [
+    {
+     "key": "asset_new",
+     "sobject": "Asset",
+     "fields": {
+      "Name": "2026 Renault Duster Iconic 4x4 - VIN ...2917",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "Product2Id": "@p_new",
+      "SerialNumber": "93YHSR2P5TJ482917",
+      "Status": "Registered",
+      "PurchaseDate": "$d:-78",
+      "InstallDate": "$d:-68",
+      "Price": 32500,
+      "Quantity": 1
+     }
+    },
+    {
+     "key": "asset_used",
+     "sobject": "Asset",
+     "fields": {
+      "Name": "2019 Renault Sandero Stepway 1.6 Intens - VIN ...6205",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "Product2Id": "@p_used",
+      "SerialNumber": "93Y5SRD64KJ736205",
+      "Status": "Registered",
+      "PurchaseDate": "2019-04-08",
+      "Price": 9800,
+      "Quantity": 1
+     }
+    },
+    {
+     "key": "veh_new",
+     "sobject": "Vehicle",
+     "fields": {
+      "Name": "2026 Renault Duster Iconic 4x4 - AG 482 KD",
+      "AssetId": "@asset_new",
+      "VehicleDefinitionId": "@vd_new",
+      "VehicleIdentificationNumber": "93YHSR2P5TJ482917",
+      "CurrentOwnerId": "@pa",
+      "Status": {
+       "$oneOf": [
+        "Registered",
+        "In Service"
+       ]
+      },
+      "ConditionType": "New",
+      "ExteriorColor": "Gris Cassiopée",
+      "InteriorColor": "Negro Titanio",
+      "UpholsteryType": "Tela y cuero ecológico",
+      "ManufacturedDate": "$d:-136",
+      "ManufacturingPlantName": "Renault Ayrton Senna - São José dos Pinhais (BR)",
+      "ManufacturerWarrantyStartDt": "$d:-68",
+      "ManufacturerWarrantyEndDate": "$d:+1028",
+      "FrontTireSize": "215/55 R18",
+      "RearTireSize": "215/55 R18",
+      "SteeringType": "Asistida eléctrica",
+      "GearBoxType": "Manual 6 velocidades 4x4",
+      "CylinderCount": "4",
+      "EngineNumber": "H5HB470T112384",
+      "ChassisNumber": "93YHSR2P5TJ482917",
+      "HeadUnitName": "OpenR Link 10,1\"",
+      "VehicleRegistrationNumber": "AG 482 KD",
+      "RegistrationValidityDate": "$d:+297",
+      "LastOdometerReading": 10450,
+      "OdometerReadingDate": "$d:-16",
+      "?OdometerReadingUomId": "$c:uom_km",
+      "OdometerStatus": "Normal",
+      "LastServiceDate": "$d:-16",
+      "MarketPrice": 32500,
+      "MarketPriceDate": "$d:-78",
+      "LatestResidualValue": 29400,
+      "LatestResidualValueDate": "$d:-16",
+      "ActiveWarrantyCount": 1,
+      "ActiveServiceContractCount": 1,
+      "ActiveRecallCount": 1,
+      "IsRecallOpen": true,
+      "IsTelematicsServiceActive": true,
+      "IsConnectedServiceActive": true,
+      "LocationStreet": "Av. Caseros 3120",
+      "LocationCity": "Buenos Aires",
+      "LocationCountryCode": "AR",
+      "StockCode": "LEP-0KM-2026-1182",
+      "?AutoIDO_Golden_Record__c": true
+     }
+    },
+    {
+     "key": "veh_used",
+     "sobject": "Vehicle",
+     "fields": {
+      "Name": "2019 Renault Sandero Stepway 1.6 Intens - AD 715 LM",
+      "AssetId": "@asset_used",
+      "VehicleDefinitionId": "@vd_used",
+      "VehicleIdentificationNumber": "93Y5SRD64KJ736205",
+      "CurrentOwnerId": "@dealer",
+      "Status": {
+       "$oneOf": [
+        "Resold",
+        "At Dealer Location"
+       ]
+      },
+      "ConditionType": "Old",
+      "ExteriorColor": "Rojo Fuego",
+      "VehicleRegistrationNumber": "AD 715 LM",
+      "LastOdometerReading": 68400,
+      "OdometerReadingDate": "$d:-103",
+      "MarketPrice": 9800
+     }
+    },
+    {
+     "key": "appr",
+     "sobject": "Appraisal",
+     "optional": true,
+     "fields": {
+      "ReferenceRecordId": "@opp_won",
+      "PurposeType": "Trade-In",
+      "UsageType": "Automotive",
+      "Status": "Completed",
+      "IsActive": true,
+      "ValidityEndDate": "$d:-71",
+      "AppraisedById": "@c_sales",
+      "InitiatedById": "@pa",
+      "Fee": 0,
+      "Comment": "Tasación del Sandero Stepway 2019 para la toma en parte de pago de la Duster. Valor final USD 9.800, aceptado por el cliente."
+     }
+    },
+    {
+     "key": "appr_item",
+     "sobject": "AppraisalItem",
+     "optional": true,
+     "fields": {
+      "AppraisalId": "@appr",
+      "Type": "Vehicle",
+      "ReferenceRecordId": "@veh_used",
+      "IdentificationNumber": "93Y5SRD64KJ736205",
+      "LicensePlateNumber": "AD 715 LM",
+      "MakeName": "Renault",
+      "ModelName": "Sandero Stepway",
+      "ModelYear": "2019",
+      "Trim": "Intens 1.6",
+      "ExteriorColor": "Rojo Fuego",
+      "ConditionType": "Used",
+      "Usage": 68400,
+      "?UsageUnitOfMeasureId": "$c:uom_km",
+      "PurchaseDate": "$d:-2650",
+      "OwnershipType": "Owned",
+      "IsCustomized": false,
+      "IsAddOnIncluded": true,
+      "CustomerAskingValue": 11000,
+      "InitialValue": 10400,
+      "FinalValueDate": "$dt:-86@16:00",
+      "IsHandoverComplete": true,
+      "AppraisedById": "@c_sales",
+      "City": "Buenos Aires",
+      "CountryCode": "AR"
+     }
+    },
+    {
+     "key": "appr_addon",
+     "sobject": "AppraisalItemAddOn",
+     "optional": true,
+     "fields": {
+      "AppraisalItemId": "@appr_item",
+      "Name": "Barras de techo originales Renault",
+      "UnitPrice": 150
+     }
+    },
+    {
+     "key": "appr_adj1",
+     "sobject": "AppraisalAdjustment",
+     "optional": true,
+     "fields": {
+      "AppraisalId": "@appr",
+      "AppraisalItemId": "@appr_item",
+      "Name": "Cubiertas al 30%: reemplazo de las 4",
+      "Type": "Deduction",
+      "AdjustmentValue": -450,
+      "Status": "Approved",
+      "AdjustedById": "@c_sales",
+      "Description": "Medición de dibujo 2,1 mm promedio."
+     }
+    },
+    {
+     "key": "appr_adj2",
+     "sobject": "AppraisalAdjustment",
+     "optional": true,
+     "fields": {
+      "AppraisalId": "@appr",
+      "AppraisalItemId": "@appr_item",
+      "Name": "Paragolpes trasero rayado: pintura",
+      "Type": "Deduction",
+      "AdjustmentValue": -300,
+      "Status": "Approved",
+      "AdjustedById": "@c_sales",
+      "Description": "Raspón de 20 cm, sin daño estructural."
+     }
+    },
+    {
+     "key": "appr_adj3",
+     "sobject": "AppraisalAdjustment",
+     "optional": true,
+     "fields": {
+      "AppraisalId": "@appr",
+      "AppraisalItemId": "@appr_item",
+      "Name": "Barras de techo originales incluidas",
+      "Type": "Addition",
+      "AdjustmentValue": 150,
+      "Status": "Approved",
+      "AdjustedById": "@c_sales",
+      "Description": "Accesorio original en buen estado."
+     }
+    },
+    {
+     "key": "psc_bms",
+     "sobject": "ProductServiceCampaign",
+     "optional": true,
+     "fields": {
+      "ProductServiceCampaignName": "Campaña RA-2026-14 - Software BMS Start&Stop - Duster 2026",
+      "Product2Id": "@p_new",
+      "Type": "Recall",
+      "Priority": "High",
+      "Status": "In Progress",
+      "StartDate": "$d:-20",
+      "EndDate": "$d:+160",
+      "WorkTypeId": "$c:wt_batt",
+      "Description": "Renault detectó que la calibración del BMS de las Duster 1.3 TCe 2026 sobrecarga la batería AGM y acelera su degradación. Actualización de software sin cargo (30 min) en cualquier concesionario oficial."
+     }
+    },
+    {
+     "key": "psci_bms",
+     "sobject": "ProductServiceCampaignItem",
+     "optional": true,
+     "fields": {
+      "ProductServiceCampaignId": "@psc_bms",
+      "Status": "In Progress",
+      "?VehicleId": "@veh_new",
+      "?AssetId": "@asset_new"
+     }
+    },
+    {
+     "key": "ra_veh_bat",
+     "sobject": "RecordAlert",
+     "optional": true,
+     "fields": {
+      "WhatId": "@veh_new",
+      "Subject": "Telemetría: batería 12V con SOH 68% - Start&Stop deshabilitado",
+      "Description": "El servicio conectado My Renault reportó SOH 68% y 3 arranques con tensión baja. Reemplazo en garantía agendado.",
+      "Severity": "Warning",
+      "IsActive": true,
+      "EffectiveDate": "$dt:-17@07:40",
+      "ValidUntilDate": "$dt:+7@23:00",
+      "?RecordAlertCategoryId": "$c:ra_cat_vehicle"
+     }
+    },
+    {
+     "key": "ra_veh_recall",
+     "sobject": "RecordAlert",
+     "optional": true,
+     "fields": {
+      "WhatId": "@veh_new",
+      "Subject": "Recall abierto RA-2026-14: actualización de software BMS",
+      "Description": "Vehículo alcanzado por la campaña de la marca. Se resuelve en el turno de reemplazo de batería (30 min extra, sin cargo).",
+      "Severity": "Error",
+      "IsActive": true,
+      "EffectiveDate": "$dt:-20@09:00",
+      "ValidUntilDate": "$dt:+160@23:00",
+      "?RecordAlertCategoryId": "$c:ra_cat_vehicle"
+     }
+    },
+    {
+     "key": "ra_pa_recall",
+     "sobject": "RecordAlert",
+     "optional": true,
+     "fields": {
+      "WhatId": "@pa",
+      "Subject": "Su Duster tiene un recall abierto - se resuelve en el turno agendado",
+      "Description": "Campaña RA-2026-14 (software BMS). Confirmar al cliente que se hace junto con el reemplazo de batería.",
+      "Severity": "Warning",
+      "IsActive": true,
+      "EffectiveDate": "$dt:-20@09:00",
+      "ValidUntilDate": "$dt:+7@23:00",
+      "?RecordAlertCategoryId": "$c:ra_cat_vehicle"
+     }
+    },
+    {
+     "key": "aw",
+     "sobject": "AssetWarranty",
+     "fields": {
+      "AssetId": "@asset_new",
+      "StartDate": "$d:-68",
+      "EndDate": "$d:+1028",
+      "WarrantyType": "Standard",
+      "PartsCovered": 100,
+      "LaborCovered": 100,
+      "Exclusions": "Desgaste normal y accidentes. 3 años o 100.000 km.",
+      "?WarrantyTermId": "@wt_std"
+     }
+    },
+    {
+     "key": "ms1",
+     "sobject": "AssetMilestone",
+     "optional": true,
+     "fields": {
+      "Name": "Pedido recibido",
+      "AssetId": "@asset_new",
+      "VehicleId": "@veh_new",
+      "UsageType": "Automotive",
+      "MilestoneType": "Order Received",
+      "MilestoneDate": "$d:-101",
+      "Stage": "Active"
+     }
+    },
+    {
+     "key": "ms2",
+     "sobject": "AssetMilestone",
+     "optional": true,
+     "fields": {
+      "Name": "Venta",
+      "AssetId": "@asset_new",
+      "VehicleId": "@veh_new",
+      "UsageType": "Automotive",
+      "MilestoneType": "Sold",
+      "MilestoneDate": "$d:-78",
+      "Stage": "Active"
+     }
+    },
+    {
+     "key": "ms3",
+     "sobject": "AssetMilestone",
+     "optional": true,
+     "fields": {
+      "Name": "Entrega al cliente",
+      "AssetId": "@asset_new",
+      "VehicleId": "@veh_new",
+      "UsageType": "Automotive",
+      "MilestoneType": "Customer Delivery",
+      "MilestoneDate": "$d:-68",
+      "Stage": "Active"
+     }
+    },
+    {
+     "key": "ms4",
+     "sobject": "AssetMilestone",
+     "optional": true,
+     "fields": {
+      "Name": "Service 10.000 km",
+      "AssetId": "@asset_new",
+      "VehicleId": "@veh_new",
+      "UsageType": "Automotive",
+      "MilestoneType": "3 Months Service",
+      "MilestoneDate": "$d:-16",
+      "Stage": "Active"
+     }
+    },
+    {
+     "key": "ms5",
+     "sobject": "AssetMilestone",
+     "optional": true,
+     "fields": {
+      "Name": "Service anual",
+      "AssetId": "@asset_new",
+      "VehicleId": "@veh_new",
+      "UsageType": "Automotive",
+      "MilestoneType": "1 Year Service",
+      "MilestoneDate": "$d:+297",
+      "Stage": "Tentative"
+     }
+    },
+    {
+     "key": "prm1",
+     "sobject": "ProductRelatedMaterial",
+     "optional": true,
+     "fields": {
+      "Name": "Alfombras de goma a medida",
+      "ProductId": "@p_new",
+      "ProductComponentId": "@p_alf",
+      "QuantityPerProductUnit": 1,
+      "RelationshipType": "Service",
+      "ComponentRelationship": "Primary",
+      "ComponentLifecycleStatus": "Active",
+      "SourcingType": "OEM",
+      "EffectiveStartDate": "$d:-68"
+     }
+    },
+    {
+     "key": "prm2",
+     "sobject": "ProductRelatedMaterial",
+     "optional": true,
+     "fields": {
+      "Name": "Protector de cárter 4x4",
+      "ProductId": "@p_new",
+      "ProductComponentId": "@p_car",
+      "QuantityPerProductUnit": 1,
+      "RelationshipType": "Manufacturing",
+      "ComponentRelationship": "Primary",
+      "ComponentLifecycleStatus": "Active",
+      "SourcingType": "OEM",
+      "EffectiveStartDate": "$d:-68"
+     }
+    },
+    {
+     "key": "prm3",
+     "sobject": "ProductRelatedMaterial",
+     "optional": true,
+     "fields": {
+      "Name": "Cargador inalámbrico",
+      "ProductId": "@p_new",
+      "ProductComponentId": "@p_cgi",
+      "QuantityPerProductUnit": 1,
+      "RelationshipType": "Manufacturing",
+      "ComponentRelationship": "Primary",
+      "ComponentLifecycleStatus": "Active",
+      "SourcingType": "OEM",
+      "EffectiveStartDate": "$d:-68"
+     }
+    },
+    {
+     "key": "prc1",
+     "sobject": "ProductRelatedComponent",
+     "optional": true,
+     "fields": {
+      "ParentProductId": "@p_new",
+      "ChildProductId": "@p_eng",
+      "ProductRelationshipTypeId": "$c:prt_bundle",
+      "Quantity": 1,
+      "Sequence": 1,
+      "IsDefaultComponent": true
+     }
+    },
+    {
+     "key": "prc2",
+     "sobject": "ProductRelatedComponent",
+     "optional": true,
+     "fields": {
+      "ParentProductId": "@p_new",
+      "ChildProductId": "@p_est",
+      "ProductRelationshipTypeId": "$c:prt_bundle",
+      "Quantity": 1,
+      "Sequence": 2,
+      "IsDefaultComponent": true
+     }
+    },
+    {
+     "key": "prc3",
+     "sobject": "ProductRelatedComponent",
+     "optional": true,
+     "fields": {
+      "ParentProductId": "@p_new",
+      "ChildProductId": "@p_pbi",
+      "ProductRelationshipTypeId": "$c:prt_bundle",
+      "Quantity": 1,
+      "Sequence": 3,
+      "IsDefaultComponent": true
+     }
+    },
+    {
+     "key": "sa_td",
+     "sobject": "ServiceAppointment",
+     "fields": {
+      "ParentRecordId": "@asset_new",
+      "Subject": "Test drive Duster Iconic 4x4 - Carlos Páez",
+      "?WorkTypeId": "$c:wt_testdrive",
+      "ServiceTerritoryId": "$c:territory",
+      "ContactId": "@pa.PersonContactId",
+      "EarliestStartTime": "$dt:-103@09:00",
+      "DueDate": "$dt:-103@13:00",
+      "SchedStartTime": "$dt:-103@10:00",
+      "SchedEndTime": "$dt:-103@11:00"
+     }
+    },
+    {
+     "key": "ar_td",
+     "sobject": "AssignedResource",
+     "fields": {
+      "ServiceAppointmentId": "@sa_td",
+      "ServiceResourceId": "$c:tech_td"
+     }
+    },
+    {
+     "key": "sa_td_status",
+     "sobject": "ServiceAppointment",
+     "update": "@sa_td",
+     "fields": {},
+     "then": [
+      {
+       "Status": "Scheduled"
+      },
+      {
+       "Status": "Dispatched"
+      },
+      {
+       "Status": "In Progress",
+       "ActualStartTime": "$dt:-103@10:00"
+      },
+      {
+       "Status": "Completed",
+       "ActualStartTime": "$dt:-103@10:00",
+       "ActualEndTime": "$dt:-103@10:55"
+      }
+     ]
+    },
+    {
+     "key": "t_veh1",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@veh_new",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "PDI - Inspección de pre-entrega",
+      "Type": "Prep",
+      "Status": "Completed",
+      "ActivityDate": "$d:-71"
+     }
+    },
+    {
+     "key": "e_veh1",
+     "sobject": "Event",
+     "fields": {
+      "WhatId": "@veh_new",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Entrega de la Duster en Lepic Barracas",
+      "Type": "Meeting",
+      "StartDateTime": "$dt:-68@11:00",
+      "EndDateTime": "$dt:-68@12:00",
+      "Location": "Lepic - Av. Montes de Oca 1102, CABA"
+     }
+    }
+   ]
+  },
+  {
+   "name": "postventa",
+   "records": [
+    {
+     "key": "case_bat",
+     "sobject": "Case",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Case.SDO_Service_Case"
+       ]
+      },
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "AssetId": "@asset_new",
+      "Subject": "Reclamo de garantía: batería AGM Start&Stop con degradación prematura",
+      "Status": "Working",
+      "Priority": "High",
+      "Origin": "Phone",
+      "Type": "Product Support",
+      "Reason": "New problem",
+      "Description": "Alerta telemática del servicio conectado (SOH 68%, Start&Stop deshabilitado) confirmada en el service de 10.000 km. Garantía aprobada. Reemplazo agendado junto con la actualización de la campaña RA-2026-14."
+     }
+    },
+    {
+     "key": "case_ruido",
+     "sobject": "Case",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Case.SDO_Service_Case"
+       ]
+      },
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "AssetId": "@asset_new",
+      "Subject": "Ruido en tablero a baja velocidad sobre ripio",
+      "Status": "Closed",
+      "Priority": "Medium",
+      "Origin": "Mobile Device",
+      "Type": "Product Support",
+      "Reason": "New problem",
+      "Description": "Reportado desde la app durante el viaje a la Patagonia. Se ajustó un clip del panel en el service de 10.000 km."
+     }
+    },
+    {
+     "key": "wo_m",
+     "sobject": "WorkOrder",
+     "fields": {
+      "Subject": "Primer service 10.000 km - Renault Duster Iconic 4x4",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "AssetId": "@asset_new",
+      "CaseId": "@case_ruido",
+      "ServiceTerritoryId": "$c:territory",
+      "WorkTypeId": "$c:wt_maint",
+      "Pricebook2Id": "$c:pricebook",
+      "Status": "Completed",
+      "Priority": "Medium",
+      "StartDate": "$dt:-16@08:30",
+      "EndDate": "$dt:-16@12:00",
+      "Street": "Av. Montes de Oca 1102",
+      "City": "Buenos Aires",
+      "PostalCode": "C1270AAY",
+      "CountryCode": "AR",
+      "?Opportunity__c": "@opp_won",
+      "Description": "Service oficial de 10.000 km. Test de batería: SOH 68% en la AGM Start&Stop, se abre reclamo de garantía."
+     }
+    },
+    {
+     "key": "wo_b",
+     "sobject": "WorkOrder",
+     "fields": {
+      "Subject": "Reemplazo de batería 12V AGM Start&Stop (garantía) - Renault Duster",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "AssetId": "@asset_new",
+      "CaseId": "@case_bat",
+      "ServiceTerritoryId": "$c:territory",
+      "WorkTypeId": "$c:wt_batt",
+      "Pricebook2Id": "$c:pricebook",
+      "Status": "Scheduled",
+      "Priority": "High",
+      "StartDate": "$dt:+6@08:00",
+      "EndDate": "$dt:+6@12:00",
+      "AssetWarrantyId": "@aw",
+      "Street": "Av. Montes de Oca 1102",
+      "City": "Buenos Aires",
+      "PostalCode": "C1270AAY",
+      "CountryCode": "AR",
+      "Description": "Reemplazo sin cargo por garantía + registro en BMS + prueba de Start&Stop + actualización de software BMS de la campaña RA-2026-14.",
+      "?ProductServiceCampaignId": "@psc_bms",
+      "?ProductServiceCampaignItemId": "@psci_bms"
+     }
+    },
+    {
+     "key": "woli_m1",
+     "sobject": "WorkOrderLineItem",
+     "fields": {
+      "WorkOrderId": "@wo_m",
+      "PricebookEntryId": "@pbe_k10",
+      "Quantity": 1,
+      "UnitPrice": 180,
+      "Status": "Completed",
+      "Subject": "Kit service 10.000 km"
+     }
+    },
+    {
+     "key": "woli_m2",
+     "sobject": "WorkOrderLineItem",
+     "fields": {
+      "WorkOrderId": "@wo_m",
+      "PricebookEntryId": "@pbe_fha",
+      "Quantity": 1,
+      "UnitPrice": 35,
+      "Status": "Completed",
+      "Subject": "Filtro de habitáculo"
+     }
+    },
+    {
+     "key": "woli_m3",
+     "sobject": "WorkOrderLineItem",
+     "fields": {
+      "WorkOrderId": "@wo_m",
+      "PricebookEntryId": "$c:labor_pbe",
+      "Quantity": 1.5,
+      "UnitPrice": 150,
+      "Status": "Completed",
+      "Subject": "Mano de obra service"
+     }
+    },
+    {
+     "key": "woli_b1",
+     "sobject": "WorkOrderLineItem",
+     "fields": {
+      "WorkOrderId": "@wo_b",
+      "PricebookEntryId": "@pbe_bat",
+      "Quantity": 1,
+      "UnitPrice": 0,
+      "Status": "New",
+      "Subject": "Batería AGM 70Ah (garantía)"
+     }
+    },
+    {
+     "key": "woli_b2",
+     "sobject": "WorkOrderLineItem",
+     "fields": {
+      "WorkOrderId": "@wo_b",
+      "PricebookEntryId": "$c:labor_pbe",
+      "Quantity": 1,
+      "UnitPrice": 0,
+      "Status": "New",
+      "Subject": "Mano de obra reemplazo + BMS (garantía)"
+     }
+    },
+    {
+     "key": "woli_b3",
+     "sobject": "WorkOrderLineItem",
+     "fields": {
+      "WorkOrderId": "@wo_b",
+      "PricebookEntryId": "$c:labor_pbe",
+      "Quantity": 0.5,
+      "UnitPrice": 0,
+      "Status": "New",
+      "Subject": "Actualización de software BMS - campaña RA-2026-14 (sin cargo)",
+      "?ProductServiceCampaignItemId": "@psci_bms"
+     }
+    },
+    {
+     "key": "sa_m",
+     "sobject": "ServiceAppointment",
+     "fields": {
+      "ParentRecordId": "@wo_m",
+      "Subject": "Service 10.000 km - Duster de Carlos Páez",
+      "ServiceTerritoryId": "$c:territory",
+      "ContactId": "@pa.PersonContactId",
+      "WorkTypeId": "$c:wt_maint",
+      "EarliestStartTime": "$dt:-16@08:30",
+      "DueDate": "$dt:-16@13:00",
+      "SchedStartTime": "$dt:-16@09:00",
+      "SchedEndTime": "$dt:-16@10:30"
+     }
+    },
+    {
+     "key": "sa_b",
+     "sobject": "ServiceAppointment",
+     "fields": {
+      "ParentRecordId": "@wo_b",
+      "Subject": "Reemplazo batería AGM (garantía) - Duster de Carlos Páez",
+      "ServiceTerritoryId": "$c:territory",
+      "ContactId": "@pa.PersonContactId",
+      "WorkTypeId": "$c:wt_batt",
+      "EarliestStartTime": "$dt:+6@08:00",
+      "DueDate": "$dt:+6@12:00",
+      "SchedStartTime": "$dt:+6@09:00",
+      "SchedEndTime": "$dt:+6@10:00"
+     }
+    },
+    {
+     "key": "ar_m",
+     "sobject": "AssignedResource",
+     "fields": {
+      "ServiceAppointmentId": "@sa_m",
+      "ServiceResourceId": "$c:tech_maint"
+     }
+    },
+    {
+     "key": "ar_b",
+     "sobject": "AssignedResource",
+     "fields": {
+      "ServiceAppointmentId": "@sa_b",
+      "ServiceResourceId": "$c:tech_batt"
+     }
+    },
+    {
+     "key": "sa_m_status",
+     "sobject": "ServiceAppointment",
+     "update": "@sa_m",
+     "fields": {},
+     "then": [
+      {
+       "Status": "Scheduled"
+      },
+      {
+       "Status": "Dispatched"
+      },
+      {
+       "Status": "In Progress",
+       "ActualStartTime": "$dt:-16@09:05"
+      },
+      {
+       "Status": "Completed",
+       "ActualStartTime": "$dt:-16@09:05",
+       "ActualEndTime": "$dt:-16@10:40"
+      }
+     ]
+    },
+    {
+     "key": "sa_b_status",
+     "sobject": "ServiceAppointment",
+     "update": "@sa_b",
+     "fields": {},
+     "then": [
+      {
+       "Status": "Scheduled"
+      }
+     ]
+    },
+    {
+     "key": "wp_m",
+     "sobject": "WorkPlan",
+     "optional": true,
+     "fields": {
+      "Name": "Inspección de mantenimiento programado — Renault Duster",
+      "WorkOrderId": "@wo_m",
+      "ParentRecordId": "@wo_m"
+     }
+    },
+    {
+     "key": "ws_m1",
+     "sobject": "WorkStep",
+     "optional": true,
+     "fields": {
+      "WorkPlanId": "@wp_m",
+      "Name": "Recepción y check-in del vehículo",
+      "ExecutionOrder": 1,
+      "Status": "Completed"
+     }
+    },
+    {
+     "key": "ws_m2",
+     "sobject": "WorkStep",
+     "optional": true,
+     "fields": {
+      "WorkPlanId": "@wp_m",
+      "Name": "Cambio de aceite y filtro",
+      "ExecutionOrder": 2,
+      "Status": "Completed"
+     }
+    },
+    {
+     "key": "ws_m3",
+     "sobject": "WorkStep",
+     "optional": true,
+     "fields": {
+      "WorkPlanId": "@wp_m",
+      "Name": "Inspección de 4x4, frenos y tren delantero",
+      "ExecutionOrder": 3,
+      "Status": "Completed"
+     }
+    },
+    {
+     "key": "ws_m4",
+     "sobject": "WorkStep",
+     "optional": true,
+     "fields": {
+      "WorkPlanId": "@wp_m",
+      "Name": "Test de batería y diagnóstico con CLIP",
+      "ExecutionOrder": 4,
+      "Status": "Completed"
+     }
+    },
+    {
+     "key": "t_wo1",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@wo_b",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Confirmar turno y ofrecer auto de cortesía",
+      "Type": "Call",
+      "Status": "Not Started",
+      "Priority": "High",
+      "ActivityDate": "$d:+4"
+     }
+    },
+    {
+     "key": "t_wo2",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@wo_m",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Encuesta post-service (CSAT 9/10)",
+      "Type": "Call",
+      "Status": "Completed",
+      "ActivityDate": "$d:-14"
+     }
+    },
+    {
+     "key": "e_wo1",
+     "sobject": "Event",
+     "fields": {
+      "WhatId": "@wo_b",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Turno taller: reemplazo batería AGM (garantía)",
+      "Type": "Meeting",
+      "StartDateTime": "$dt:+6@09:00",
+      "EndDateTime": "$dt:+6@10:00",
+      "Location": "Lepic Barracas"
+     }
+    },
+    {
+     "key": "f_service",
+     "sobject": "ContentVersion",
+     "fields": {
+      "Title": "Reporte de servicio - Renault Duster Iconic 4x4",
+      "PathOnClient": "Reporte_servicio_Duster.txt",
+      "FirstPublishLocationId": "@wo_m",
+      "VersionData": "REPORTE DE SERVICIO - LEPIC CARE SERVICE\nService 10.000 km - Duster AG 482 KD\nAceite y filtro, filtro de habitáculo, inspección 4x4 OK.\nBatería AGM: SOH 68%, se abre reclamo de garantía.\n"
+     }
+    }
+   ],
+   "cleanup": [
+    "SELECT Id FROM ServiceAppointment WHERE ParentRecordId IN (@wo_m, @wo_b) AND Status = 'None'",
+    "SELECT Id FROM WorkOrderLineItem WHERE WorkOrderId IN (@wo_m, @wo_b) AND Quantity = null",
+    "SELECT Id FROM WorkPlan WHERE WorkOrderId IN (@wo_m, @wo_b) AND Name IN ('Health and Safety and Check In', 'Work Order Instructions')"
+   ]
+  },
+  {
+   "name": "ficha360",
+   "records": [
+    {
+     "key": "ord_0km",
+     "sobject": "Order",
+     "fields": {
+      "AccountId": "@pa",
+      "Name": "Pedido 0 km - Duster Iconic 4x4 Gris Cassiopée",
+      "EffectiveDate": "$d:-78",
+      "Status": "Draft",
+      "Pricebook2Id": "$c:pricebook",
+      "OpportunityId": "@opp_won",
+      "QuoteId": "@quote",
+      "ContractId": "@ctr_venta",
+      "BillToContactId": "@pa.PersonContactId",
+      "ShipToContactId": "@pa.PersonContactId",
+      "OrderReferenceNumber": "LEP-0KM-2026-1182",
+      "BillingCountryCode": "AR"
+     }
+    },
+    {
+     "key": "ord_acc",
+     "sobject": "Order",
+     "fields": {
+      "AccountId": "@pa",
+      "Name": "Accesorios instalados en la entrega",
+      "EffectiveDate": "$d:-71",
+      "Status": "Draft",
+      "Pricebook2Id": "$c:pricebook",
+      "BillToContactId": "@pa.PersonContactId",
+      "BillingCountryCode": "AR"
+     }
+    },
+    {
+     "key": "ord_rep",
+     "sobject": "Order",
+     "fields": {
+      "AccountId": "@pa",
+      "Name": "Repuestos service 10.000 km",
+      "EffectiveDate": "$d:-16",
+      "Status": "Draft",
+      "Pricebook2Id": "$c:pricebook",
+      "BillToContactId": "@pa.PersonContactId",
+      "BillingCountryCode": "AR"
+     }
+    },
+    {
+     "key": "ord_pack",
+     "sobject": "Order",
+     "fields": {
+      "AccountId": "@pa",
+      "Name": "Pack accesorios Duster - pendiente",
+      "EffectiveDate": "$d:+6",
+      "Status": "Draft",
+      "Pricebook2Id": "$c:pricebook",
+      "BillToContactId": "@pa.PersonContactId",
+      "BillingCountryCode": "AR"
+     }
+    },
+    {
+     "key": "oi_0km",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_0km",
+      "PricebookEntryId": "@pbe_new",
+      "Quantity": 1,
+      "UnitPrice": 32500
+     }
+    },
+    {
+     "key": "oi_alf",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_acc",
+      "PricebookEntryId": "@pbe_alf",
+      "Quantity": 1,
+      "UnitPrice": 0,
+      "Description": "Bonificadas"
+     }
+    },
+    {
+     "key": "oi_bar",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_acc",
+      "PricebookEntryId": "@pbe_bar",
+      "Quantity": 1,
+      "UnitPrice": 320
+     }
+    },
+    {
+     "key": "oi_k10",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_rep",
+      "PricebookEntryId": "@pbe_k10",
+      "Quantity": 1,
+      "UnitPrice": 180
+     }
+    },
+    {
+     "key": "oi_fha",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_rep",
+      "PricebookEntryId": "@pbe_fha",
+      "Quantity": 1,
+      "UnitPrice": 35
+     }
+    },
+    {
+     "key": "oi_p1",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_pack",
+      "PricebookEntryId": "@pbe_eng",
+      "Quantity": 1,
+      "UnitPrice": 450
+     }
+    },
+    {
+     "key": "oi_p2",
+     "sobject": "OrderItem",
+     "fields": {
+      "OrderId": "@ord_pack",
+      "PricebookEntryId": "@pbe_est",
+      "Quantity": 1,
+      "UnitPrice": 410
+     }
+    },
+    {
+     "key": "ord_0km_st",
+     "sobject": "Order",
+     "update": "@ord_0km",
+     "fields": {},
+     "then": [
+      {
+       "Status": "Activated"
+      },
+      {
+       "Status": "Delivered"
+      }
+     ]
+    },
+    {
+     "key": "ord_acc_st",
+     "sobject": "Order",
+     "update": "@ord_acc",
+     "fields": {},
+     "then": [
+      {
+       "Status": "Activated"
+      },
+      {
+       "Status": "Delivered"
+      }
+     ]
+    },
+    {
+     "key": "ord_rep_st",
+     "sobject": "Order",
+     "update": "@ord_rep",
+     "fields": {},
+     "then": [
+      {
+       "Status": "Activated"
+      },
+      {
+       "Status": "Delivered"
+      }
+     ]
+    },
+    {
+     "key": "case_enganche",
+     "sobject": "Case",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Case.SDO_Service_Case"
+       ]
+      },
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "AssetId": "@asset_new",
+      "Subject": "Consulta: compatibilidad del enganche con portabicicletas",
+      "Status": "Waiting on Customer",
+      "Priority": "Medium",
+      "Origin": "Chat",
+      "Type": "Product Support",
+      "Reason": "Existing problem"
+     }
+    },
+    {
+     "key": "sc_asist",
+     "sobject": "ServiceContract",
+     "fields": {
+      "Name": "Renault Assistance + Servicios Conectados - Duster AG 482 KD",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "Pricebook2Id": "$c:pricebook",
+      "StartDate": "$d:-68",
+      "EndDate": "$d:+1028",
+      "Term": 36,
+      "BillingCountryCode": "AR",
+      "Description": "Incluido con el 0 km: asistencia en ruta 24 h (3 años) y servicios conectados (1 año)."
+     }
+    },
+    {
+     "key": "sc_plan",
+     "sobject": "ServiceContract",
+     "fields": {
+      "Name": "Plan prepago de services 20k/30k/40k - Duster (propuesta)",
+      "AccountId": "@pa",
+      "ContactId": "@pa.PersonContactId",
+      "Pricebook2Id": "$c:pricebook",
+      "StartDate": "$d:+45",
+      "EndDate": "$d:+1028",
+      "BillingCountryCode": "AR",
+      "Description": "Plan de mantenimiento prepago con precio congelado."
+     }
+    },
+    {
+     "key": "cli1",
+     "sobject": "ContractLineItem",
+     "fields": {
+      "ServiceContractId": "@sc_asist",
+      "PricebookEntryId": "@pbe_asist",
+      "Quantity": 1,
+      "UnitPrice": 0,
+      "AssetId": "@asset_new",
+      "StartDate": "$d:-68",
+      "EndDate": "$d:+1028"
+     }
+    },
+    {
+     "key": "cli2",
+     "sobject": "ContractLineItem",
+     "fields": {
+      "ServiceContractId": "@sc_asist",
+      "PricebookEntryId": "@pbe_conn",
+      "Quantity": 1,
+      "UnitPrice": 0,
+      "AssetId": "@asset_new",
+      "StartDate": "$d:-68",
+      "EndDate": "$d:+297"
+     }
+    },
+    {
+     "key": "cli3",
+     "sobject": "ContractLineItem",
+     "fields": {
+      "ServiceContractId": "@sc_plan",
+      "PricebookEntryId": "@pbe_plan",
+      "Quantity": 1,
+      "UnitPrice": 750,
+      "AssetId": "@asset_new"
+     }
+    },
+    {
+     "key": "sc_asist_st",
+     "sobject": "ServiceContract",
+     "update": "@sc_asist",
+     "fields": {
+      "ApprovalStatus": "Activated"
+     }
+    },
+    {
+     "key": "ent1",
+     "sobject": "Entitlement",
+     "fields": {
+      "Name": "Asistencia en ruta 24 h - Duster AG 482 KD",
+      "AccountId": "@pa",
+      "AssetId": "@asset_new",
+      "ServiceContractId": "@sc_asist",
+      "StartDate": "$d:-68",
+      "EndDate": "$d:+1028",
+      "Type": "Phone Support"
+     }
+    },
+    {
+     "key": "ent2",
+     "sobject": "Entitlement",
+     "fields": {
+      "Name": "Garantía de fábrica Renault - 3 años / 100.000 km",
+      "AccountId": "@pa",
+      "AssetId": "@asset_new",
+      "StartDate": "$d:-68",
+      "EndDate": "$d:+1028",
+      "Type": "Web Support"
+     }
+    },
+    {
+     "key": "claim_bat",
+     "sobject": "Claim",
+     "optional": true,
+     "fields": {
+      "Name": "Garantía - Batería AGM Start&Stop - Duster AG 482 KD",
+      "AccountId": "@pa",
+      "?AutoIDO_Dealer_or_IRC__c": "@dealer",
+      "CaseId": "@case_bat",
+      "SourceId": "@wo_b",
+      "ProductId": "@p_bat",
+      "ClaimType": "Warranty Claim",
+      "ClaimTypeCode": "WarrantyClaim",
+      "UsageType": "Automotive",
+      "Status": "Approved",
+      "StatusCode": "Approved",
+      "FinancialAuthorityStatus": "Authority Approved",
+      "ClaimReason": "Degradación prematura de batería AGM (SOH 68% a 10.450 km)",
+      "Severity": "Medium",
+      "LossType": "Replacement",
+      "IsDrivable": true,
+      "FnolChannel": "Phone",
+      "EstimatedAmount": 410,
+      "ApprovedAmount": 410,
+      "InitiationDate": "$dt:-16@11:00",
+      "AssessmentDate": "$dt:-9@10:00",
+      "ClaimLossDate": "$d:-16",
+      "VisitDate": "$dt:+6@09:00",
+      "RepairShop": "Lepic Care Service",
+      "RepairShopLocation": "Av. Montes de Oca 1102, Barracas, CABA",
+      "IncidentSiteCity": "Buenos Aires",
+      "IncidentSiteCountryCode": "AR",
+      "Summary": "Batería AGM con SOH 68% detectada en el service de 10.000 km. Reemplazo aprobado por la marca (repuesto USD 260 + 1 h USD 150)."
+     }
+    },
+    {
+     "key": "claim_pre",
+     "sobject": "Claim",
+     "optional": true,
+     "fields": {
+      "Name": "Pre-autorización - Ruido en tablero - Duster AG 482 KD",
+      "AccountId": "@pa",
+      "?AutoIDO_Dealer_or_IRC__c": "@dealer",
+      "CaseId": "@case_ruido",
+      "SourceId": "@wo_m",
+      "ClaimType": "Pre Warranty Authorization",
+      "ClaimTypeCode": "PreWarrantyAuthorization",
+      "UsageType": "Automotive",
+      "Status": "Closed",
+      "StatusCode": "Approved",
+      "Severity": "Low",
+      "LossType": "Repairs",
+      "EstimatedAmount": 75,
+      "ApprovedAmount": 75,
+      "ActualAmount": 75,
+      "ClaimLossDate": "$d:-52",
+      "FnolChannel": "Mobile",
+      "Summary": "Clip de fijación del panel central reemplazado en el service (0,5 h)."
+     }
+    },
+    {
+     "key": "claim_rec",
+     "sobject": "Claim",
+     "optional": true,
+     "fields": {
+      "Name": "Recupero a proveedor - Batería AGM",
+      "AccountId": "@pa",
+      "?AutoIDO_Dealer_or_IRC__c": "@dealer",
+      "RelatedClaimId": "@claim_bat",
+      "ProductId": "@p_bat",
+      "ClaimType": "Supplier Recovery Claim",
+      "ClaimTypeCode": "SupplierRecoveryClaim",
+      "UsageType": "Automotive",
+      "Status": "Submitted",
+      "StatusCode": "Submitted",
+      "FinancialAuthorityStatus": "Pending Authority",
+      "EstimatedAmount": 260,
+      "InitiationDate": "$dt:-8@10:00",
+      "Summary": "Recupero del costo de la batería al proveedor por falla de fabricación."
+     }
+    },
+    {
+     "key": "ci_bat",
+     "sobject": "ClaimItem",
+     "optional": true,
+     "fields": {
+      "ClaimId": "@claim_bat",
+      "Name": "Batería AGM 12V 70Ah Start&Stop",
+      "Category": "Claim Asset",
+      "AssetId": "@asset_new",
+      "VehicleId": "@veh_new",
+      "ProductId": "@p_bat",
+      "AssetUsageValue": 10450,
+      "?FaultDate": "$d:-16"
+     }
+    },
+    {
+     "key": "ci_rec",
+     "sobject": "ClaimItem",
+     "optional": true,
+     "fields": {
+      "ClaimId": "@claim_rec",
+      "Name": "Batería AGM retirada (para análisis del proveedor)",
+      "Category": "Claim Asset",
+      "ProductId": "@p_bat",
+      "?FaultDate": "$d:-16"
+     }
+    },
+    {
+     "key": "cp_bat1",
+     "sobject": "ClaimParticipant",
+     "optional": true,
+     "fields": {
+      "ClaimId": "@claim_bat",
+      "ParticipantAccountId": "@pa",
+      "ParticipantContactId": "@pa.PersonContactId",
+      "Roles": "Claimant"
+     }
+    },
+    {
+     "key": "cp_bat2",
+     "sobject": "ClaimParticipant",
+     "optional": true,
+     "fields": {
+      "ClaimId": "@claim_bat",
+      "ParticipantAccountId": "@dealer",
+      "ParticipantContactId": "@c_service",
+      "Roles": "Claim Representative"
+     }
+    }
+   ]
+  },
+  {
+   "name": "flota",
+   "records": [
+    {
+     "key": "company",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Commercial",
+        "$rt:Account.SDO_Account_Simple"
+       ]
+      },
+      "Name": "Estudio Páez Ingeniería S.R.L.",
+      "BillingStreet": "Av. Juan de Garay 2450",
+      "BillingCity": "Buenos Aires",
+      "BillingPostalCode": "C1256AAN",
+      "BillingCountryCode": "AR",
+      "Phone": "+54 11 4941-2210",
+      "NumberOfEmployees": 18,
+      "Description": "Estudio de ingeniería civil de Carlos Páez. Flota de 2 Renault Oroch para obras; evalúa sumar 2 más en el próximo trimestre."
+     }
+    },
+    {
+     "key": "c_driver",
+     "sobject": "Contact",
+     "fields": {
+      "AccountId": "@company",
+      "FirstName": "Julián",
+      "LastName": "Sosa",
+      "Title": "Jefe de obra",
+      "Email": "julian.sosa@estudiopaez.example.com",
+      "MobilePhone": "+54 9 11 6644-1029"
+     }
+    },
+    {
+     "key": "acr_company_pa",
+     "sobject": "AccountContactRelation",
+     "fields": {
+      "AccountId": "@company",
+      "ContactId": "@pa.PersonContactId",
+      "Roles": {
+       "$oneOf": [
+        "Decision Maker",
+        "Owner"
+       ]
+      },
+      "IsActive": true,
+      "StartDate": "$d:-410"
+     }
+    },
+    {
+     "key": "p_fleet",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "2025 Renault Oroch Outsider 1.3 TCe",
+      "ProductCode": "REN-ORO-25-OUT",
+      "IsActive": true,
+      "?MakeName": "Renault",
+      "?ModelName": "Oroch",
+      "?ModelYear": 2025,
+      "?VehicleTrimLevel": "Outsider 1.3 TCe"
+     }
+    },
+    {
+     "key": "vd_fleet",
+     "sobject": "VehicleDefinition",
+     "fields": {
+      "Name": "2025 Renault Oroch Outsider 1.3 TCe",
+      "ProductId": "@p_fleet",
+      "VehicleClass": "Pickup",
+      "ModelCode": "ORO-OUT-13T",
+      "VariantName": "Outsider 1.3 TCe",
+      "BodyType": "Pick-up doble cabina",
+      "FuelType": "Gasoline",
+      "DrivetrainType": "FWD",
+      "TransmissionType": "Manual",
+      "DoorCount": 4,
+      "EngineName": "1.3 TCe Turbo"
+     }
+    },
+    {
+     "key": "asset_f1",
+     "sobject": "Asset",
+     "fields": {
+      "Name": "2025 Renault Oroch Outsider - AH 103 FT",
+      "AccountId": "@company",
+      "Product2Id": "@p_fleet",
+      "SerialNumber": "93YDRF4H5RJ210338",
+      "Status": "Registered",
+      "PurchaseDate": "$d:-410",
+      "InstallDate": "$d:-405",
+      "Price": 24900,
+      "Quantity": 1
+     }
+    },
+    {
+     "key": "asset_f2",
+     "sobject": "Asset",
+     "fields": {
+      "Name": "2025 Renault Oroch Outsider - AH 104 FT",
+      "AccountId": "@company",
+      "Product2Id": "@p_fleet",
+      "SerialNumber": "93YDRF4H7RJ210342",
+      "Status": "Registered",
+      "PurchaseDate": "$d:-410",
+      "InstallDate": "$d:-405",
+      "Price": 24900,
+      "Quantity": 1
+     }
+    },
+    {
+     "key": "veh_f1",
+     "sobject": "Vehicle",
+     "fields": {
+      "Name": "2025 Renault Oroch Outsider - AH 103 FT",
+      "AssetId": "@asset_f1",
+      "VehicleDefinitionId": "@vd_fleet",
+      "VehicleIdentificationNumber": "93YDRF4H5RJ210338",
+      "CurrentOwnerId": "@company",
+      "Status": {
+       "$oneOf": [
+        "Registered",
+        "Operated/Maintained",
+        "In Service"
+       ]
+      },
+      "ConditionType": "New",
+      "ExteriorColor": "Blanco Glaciar",
+      "VehicleRegistrationNumber": "AH 103 FT",
+      "LastOdometerReading": 38200,
+      "OdometerReadingDate": "$d:-9",
+      "?OdometerReadingUomId": "$c:uom_km",
+      "OdometerStatus": "Normal",
+      "LastServiceDate": "$d:-60",
+      "ManufacturerWarrantyStartDt": "$d:-405",
+      "ManufacturerWarrantyEndDate": "$d:+690",
+      "MarketPrice": 24900,
+      "IsTelematicsServiceActive": true
+     }
+    },
+    {
+     "key": "veh_f2",
+     "sobject": "Vehicle",
+     "fields": {
+      "Name": "2025 Renault Oroch Outsider - AH 104 FT",
+      "AssetId": "@asset_f2",
+      "VehicleDefinitionId": "@vd_fleet",
+      "VehicleIdentificationNumber": "93YDRF4H7RJ210342",
+      "CurrentOwnerId": "@company",
+      "Status": {
+       "$oneOf": [
+        "Registered",
+        "Operated/Maintained",
+        "In Service"
+       ]
+      },
+      "ConditionType": "New",
+      "ExteriorColor": "Gris Estrella",
+      "VehicleRegistrationNumber": "AH 104 FT",
+      "LastOdometerReading": 51700,
+      "OdometerReadingDate": "$d:-9",
+      "?OdometerReadingUomId": "$c:uom_km",
+      "OdometerStatus": "Normal",
+      "LastServiceDate": "$d:-150",
+      "ManufacturerWarrantyStartDt": "$d:-405",
+      "ManufacturerWarrantyEndDate": "$d:+690",
+      "MarketPrice": 24900,
+      "IsTelematicsServiceActive": true
+     }
+    },
+    {
+     "key": "fleet",
+     "sobject": "Fleet",
+     "optional": true,
+     "fields": {
+      "Name": "Flota de obras - Estudio Páez Ingeniería",
+      "Type": "Commercial",
+      "Status": "Active",
+      "CurrentOwnerId": "@company",
+      "EffectiveStartDate": "$d:-405"
+     }
+    },
+    {
+     "key": "fla_f1",
+     "sobject": "FleetAsset",
+     "optional": true,
+     "fields": {
+      "FleetId": "@fleet",
+      "AssetId": "@asset_f1",
+      "EffectiveStartDate": "$d:-405",
+      "Status": "Assigned",
+      "AssetUsage": 38200,
+      "?AssetUsageUomId": "$c:uom_km"
+     }
+    },
+    {
+     "key": "fla_f2",
+     "sobject": "FleetAsset",
+     "optional": true,
+     "fields": {
+      "FleetId": "@fleet",
+      "AssetId": "@asset_f2",
+      "EffectiveStartDate": "$d:-405",
+      "Status": "Active",
+      "AssetUsage": 51700,
+      "?AssetUsageUomId": "$c:uom_km"
+     }
+    },
+    {
+     "key": "flp_mgr",
+     "sobject": "FleetParticipant",
+     "optional": true,
+     "fields": {
+      "FleetId": "@fleet",
+      "ParticipantId": "@pa.PersonContactId",
+      "ParticipantRole": "Manager",
+      "Status": "Active",
+      "EffectiveStartDate": "$d:-405"
+     }
+    },
+    {
+     "key": "flp_drv",
+     "sobject": "FleetParticipant",
+     "optional": true,
+     "fields": {
+      "FleetId": "@fleet",
+      "ParticipantId": "@c_driver",
+      "ParticipantRole": "Driver",
+      "Status": "Active",
+      "EffectiveStartDate": "$d:-405"
+     }
+    },
+    {
+     "key": "opp_fleet",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Estudio Páez Ingeniería - Ampliación de flota: 2 Oroch Outsider",
+      "AccountId": "@company",
+      "StageName": {
+       "$oneOf": [
+        "Descubrimiento",
+        "Needs Analysis",
+        "Discovery"
+       ]
+      },
+      "CloseDate": "$d:+60",
+      "Amount": 49800,
+      "Type": "New Business",
+      "LeadSource": "Referral",
+      "Pricebook2Id": "$c:pricebook",
+      "NextStep": "Cotizar 2 Oroch con plan de mantenimiento de flota y financiación Renault Crédit empresas.",
+      "Description": "Carlos quiere sumar 2 pick-ups para la obra nueva en Lanús. Pide entrega en 45 días."
+     }
+    },
+    {
+     "key": "ra_fleet",
+     "sobject": "RecordAlert",
+     "optional": true,
+     "fields": {
+      "WhatId": "@veh_f2",
+      "Subject": "Service de 50.000 km vencido (51.700 km)",
+      "Description": "La Oroch AH 104 FT superó el service de 50.000 km. Ofrecer turno de flota con retiro en obra.",
+      "Severity": "Warning",
+      "IsActive": true,
+      "EffectiveDate": "$dt:-5@08:00",
+      "ValidUntilDate": "$dt:+25@23:00",
+      "?RecordAlertCategoryId": "$c:ra_cat_vehicle"
+     }
+    },
+    {
+     "key": "t_fleet",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_fleet",
+      "WhoId": "@pa.PersonContactId",
+      "Subject": "Enviar propuesta de ampliación de flota (2 Oroch)",
+      "ActivityDate": "$d:+3",
+      "Status": "Not Started",
+      "Priority": "High"
+     }
+    }
+   ]
+  },
+  {
+   "name": "cowork",
+   "records": [
+    {
+     "key": "p_gext_prem",
+     "sobject": "Product2",
+     "fields": {
+      "Name": "Garantía extendida Renault Premium +3 años (6 años / 180.000 km)",
+      "ProductCode": "REN-SRV-GEXT-PREM-3A",
+      "IsActive": true,
+      "Description": "Extiende la garantía de fábrica a 6 años / 180.000 km, con auto de cortesía y asistencia premium."
+     }
+    },
+    {
+     "key": "pbe_gext_prem",
+     "sobject": "PricebookEntry",
+     "match": "SELECT Id FROM PricebookEntry WHERE Pricebook2Id = '$c:pricebook' AND Product2Id = @p_gext_prem",
+     "fields": {
+      "Pricebook2Id": "$c:pricebook",
+      "Product2Id": "@p_gext_prem",
+      "UnitPrice": 1650,
+      "IsActive": true
+     }
+    },
+    {
+     "key": "opp_acc_stalled",
+     "sobject": "Opportunity",
+     "update": "@opp_acc",
+     "fields": {
+      "?SDO_Sales_Stalled_Opportunity__c": true,
+      "?LastActivityDate__c": "$d:-9"
+     }
+    },
+    {
+     "key": "pa_martina",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Consumer",
+        "$rt:Account.PersonAccount"
+       ]
+      },
+      "Salutation": "Ms.",
+      "FirstName": "Martina",
+      "LastName": "Sosa",
+      "PersonEmail": "martina.sosa@example.com",
+      "PersonMobilePhone": "+54 9 11 4720-1186",
+      "PersonMailingCity": "Buenos Aires",
+      "PersonMailingCountryCode": "AR",
+      "Description": "Prospecta de Lepic. Primera compra 0 km."
+     }
+    },
+    {
+     "key": "pa_julian",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Auto_IDO_Consumer",
+        "$rt:Account.PersonAccount"
+       ]
+      },
+      "Salutation": "Mr.",
+      "FirstName": "Julián",
+      "LastName": "Ferreyra",
+      "PersonEmail": "julian.ferreyra@example.com",
+      "PersonMobilePhone": "+54 9 11 6033-9471",
+      "PersonMailingCity": "Buenos Aires",
+      "PersonMailingCountryCode": "AR",
+      "Description": "Cliente de Lepic (Captur 2021). Evalúa pasar a una SUV más grande."
+     }
+    },
+    {
+     "key": "acc_riachuelo",
+     "sobject": "Account",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Account.Business_Account",
+        "$rt:Account.SDO_Account_Simple"
+       ]
+      },
+      "Name": "Transportes Riachuelo SRL",
+      "Industry": "Transportation",
+      "BillingCity": "Buenos Aires",
+      "BillingCountryCode": "AR",
+      "Phone": "+54 11 4301-5520",
+      "Description": "Empresa de logística de última milla en el sur de CABA. Flota de 12 utilitarios."
+     }
+    },
+    {
+     "key": "opp_martina",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Martina Sosa - 2026 Renault Kardian Evolution",
+      "AccountId": "@pa_martina",
+      "StageName": {
+       "$oneOf": [
+        "Propuesta/Cotización",
+        "Proposal/Quote"
+       ]
+      },
+      "CloseDate": "$d:+10",
+      "Amount": 24900,
+      "Type": "New Business",
+      "LeadSource": "Website",
+      "NextStep": "Esperando la preaprobación de Renault Crédit (pedida hace 10 días).",
+      "Description": "Le gustó el Kardian en el test drive. Financia el 60% con Renault Crédit; la aprobación quedó trabada por un ingreso sin justificar.",
+      "?SDO_Sales_Stalled_Opportunity__c": true,
+      "?LastActivityDate__c": "$d:-10"
+     }
+    },
+    {
+     "key": "opp_julian",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Julián Ferreyra - 2026 Renault Koleos Iconic",
+      "AccountId": "@pa_julian",
+      "StageName": {
+       "$oneOf": [
+        "Descubrimiento",
+        "Discovery"
+       ]
+      },
+      "CloseDate": "$d:+25",
+      "Amount": 48500,
+      "Type": "New Business",
+      "LeadSource": "Website",
+      "NextStep": "Agendar test drive del Koleos (canceló el turno del sábado).",
+      "Description": "Quiere entregar su Captur 2021. Canceló el test drive y no volvió a responder.",
+      "?SDO_Sales_Stalled_Opportunity__c": true,
+      "?LastActivityDate__c": "$d:-8"
+     }
+    },
+    {
+     "key": "opp_riachuelo",
+     "sobject": "Opportunity",
+     "fields": {
+      "RecordTypeId": {
+       "$oneOf": [
+        "$rt:Opportunity.AutoIDO_Automotive_Opportunity",
+        "$rt:Opportunity.SimpleOpportunity"
+       ]
+      },
+      "Name": "Transportes Riachuelo - 4 Renault Kangoo E-Tech",
+      "AccountId": "@acc_riachuelo",
+      "StageName": {
+       "$oneOf": [
+        "Negociación",
+        "Negotiation"
+       ]
+      },
+      "CloseDate": "$d:+15",
+      "Amount": 128000,
+      "Type": "New Business",
+      "LeadSource": "Website",
+      "NextStep": "Responder la contraoferta de 6% de descuento por volumen.",
+      "Description": "Renovación parcial de flota con 4 Kangoo E-Tech eléctricas. Pidieron 6% de descuento; quedó sin respuesta desde la reunión del lunes pasado.",
+      "?SDO_Sales_Stalled_Opportunity__c": true,
+      "?LastActivityDate__c": "$d:-7"
+     }
+    },
+    {
+     "key": "t_martina",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_martina",
+      "Subject": "Seguir la preaprobación de Renault Crédit",
+      "Type": "Call",
+      "Status": "Not Started",
+      "Priority": "High",
+      "ActivityDate": "$d:-3"
+     }
+    },
+    {
+     "key": "t_julian",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_julian",
+      "Subject": "Reagendar test drive del Koleos",
+      "Type": "Call",
+      "Status": "Not Started",
+      "Priority": "Normal",
+      "ActivityDate": "$d:-2"
+     }
+    },
+    {
+     "key": "t_riachuelo",
+     "sobject": "Task",
+     "fields": {
+      "WhatId": "@opp_riachuelo",
+      "Subject": "Enviar respuesta a la contraoferta (6% por volumen)",
+      "Type": "Email",
+      "Status": "Not Started",
+      "Priority": "High",
+      "ActivityDate": "$d:-1"
+     }
+    }
+   ]
+  }
+ ]
+}

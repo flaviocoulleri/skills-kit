@@ -1,0 +1,73 @@
+{
+  "account": "ZZ Test Skill",
+  "campaign": "ZZ Test Skill - Prueba script (borrar)",
+  "persona_name": "Juan",
+  "email": {
+    "title": "Email - ZZ Test Skill",
+    "subject": "Juan, tu operación ya puede crecer sin fronteras",
+    "font": "corporate",
+    "accent": "#A2224C",
+    "brand_part1": "ZZ",
+    "brand_part2": "Test",
+    "eyebrow": "Nuevo servicio",
+    "headline1": "Tu negocio ya puede",
+    "headline2_prefix": "crecer",
+    "headline2_highlight": "sin fronteras",
+    "hero": "Acompañamos tus operaciones internacionales con un equipo regional.",
+    "persona_line": "vimos que estuviste revisando nuestra sección de Servicios.",
+    "badge": "Presentado en ENGAGE 2026",
+    "stat_label": "Disponible desde",
+    "stat_value": "12 DE JUNIO",
+    "stat_sublabel": "en toda la región",
+    "cta_url": "https://example.com/?ref=juan",
+    "cta": "Quiero conocer más",
+    "items_title": "Qué ganás",
+    "items_subtitle": "Tres beneficios concretos",
+    "items": [
+      [
+        "Un solo interlocutor",
+        "Para todos tus países"
+      ],
+      [
+        "Respuesta ágil",
+        "Equipo local"
+      ],
+      [
+        "Cumplimiento",
+        "Normativa de cada mercado"
+      ]
+    ],
+    "cmp_title": "Antes y ahora",
+    "cmp_neg_label": "Antes",
+    "cmp_neg": "Un proveedor distinto por país.",
+    "cmp_pos_label": "Ahora",
+    "cmp_pos": "Un único equipo regional.",
+    "cta2": "Hablemos de tu expansión",
+    "alt_contact": "O escribinos a hola@example.com",
+    "domain": "example.com",
+    "why": "Recibís este email porque visitaste nuestro sitio."
+  },
+  "whatsapp": {
+    "title": "Whatsapp - ZZ Test Skill",
+    "body": "Hola Juan 👋 Soy de ZZ Test.\n\nTu operación ya puede crecer sin fronteras con nuestro nuevo servicio regional.\n\n📅 Disponible desde el 12 de junio\n\nTocá el botón de abajo y te contactamos hoy.",
+    "button": "Sí, hablemos"
+  },
+  "segment": {
+    "name": "ZZ Test Skill - Cuentas de ejemplo",
+    "description": "Ejemplo",
+    "operator": "and",
+    "filters": [
+      {
+        "field": "Cliente_VIP__c",
+        "op": "equal",
+        "value": true
+      }
+    ],
+    "catalog_note": "ejemplo de la skill"
+  },
+  "closing": {
+    "story": "Historia de 2-4 frases: segmento objetivo, propósito, qué se promueve y la historia de la persona.",
+    "prompt_campaign_builder": "Campaña de lanzamiento para ZZ Test Skill para presentar su nuevo servicio regional, que tenga un email y un WhatsApp. La idea es que los clientes conozcan el servicio.",
+    "prompt_segment": "Cuentas VIP de ZZ Test Skill con intención de recambio alta"
+  }
+}

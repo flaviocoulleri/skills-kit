@@ -1,0 +1,391 @@
+{
+ "errors": [],
+ "warnings": [
+  "Caso extra de la automatización de WhatsApp borrado (500aj00003rTG0nAAG); sesión repuntada al caso whatsapp_bot"
+ ],
+ "counts": {
+  "Entitlement": 1,
+  "Case": 8,
+  "CaseArticle": 3,
+  "CaseComment": 2,
+  "Task": 2,
+  "MessagingEndUser": 1,
+  "MessagingSession": 1,
+  "ConversationEntry": 15,
+  "EmailMessage": 3,
+  "VoiceCall": 1,
+  "ContactRequest": 1,
+  "ReturnOrder": 1,
+  "ReturnOrderLineItem": 1,
+  "SurveyInvitation": 1,
+  "SurveySubject": 1
+ },
+ "cases": [
+  {
+   "scenario": "whatsapp_bot",
+   "case": "00002230",
+   "status": "Working",
+   "origin": "WhatsApp",
+   "created": "2026-10-27T11:50",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "email",
+   "case": "00002231",
+   "status": "Waiting on Customer",
+   "origin": "Email",
+   "created": "2026-10-26T18:50",
+   "closed": null,
+   "milestones": {
+    "completed": [
+     "First Response"
+    ],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "phone_breach",
+   "case": "00002232",
+   "status": "Escalated",
+   "origin": "Phone",
+   "created": "2026-10-25T12:50",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": [
+     "Solution Proposed",
+     "Case Closed"
+    ]
+   }
+  },
+  {
+   "scenario": "web_queue",
+   "case": "00002233",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-10-27T14:32",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "closed",
+   "case": "00002234",
+   "status": "Closed",
+   "origin": "Email",
+   "created": "2026-10-26T08:50",
+   "closed": "2026-10-27T14:52",
+   "milestones": {
+    "completed": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002235",
+   "status": "Closed",
+   "origin": "WhatsApp",
+   "created": "2026-07-09T14:50",
+   "closed": "2026-07-09T16:50",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002236",
+   "status": "Closed",
+   "origin": "Phone",
+   "created": "2026-08-18T14:50",
+   "closed": "2026-08-18T18:50",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002237",
+   "status": "Closed",
+   "origin": "WhatsApp",
+   "created": "2026-09-29T14:50",
+   "closed": "2026-09-29T17:50",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  }
+ ],
+ "agent": "Matias Lopez",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "service_assistant": true,
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj00004A5X6oAAF/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "service_executive_dashboard": "https://pr1782405263810.lightning.force.com/lightning/r/Dashboard/01Zaj000008Mhl2EAC/view",
+  "omni_supervisor": "https://pr1782405263810.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbW5pOnN1cGVydmlzb3JQYW5lbCIsImF0dHJpYnV0ZXMiOnt9LCJzdGF0ZSI6e319",
+  "case_whatsapp_bot": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrsnAAC/view",
+  "messaging_session": "https://pr1782405263810.lightning.force.com/lightning/r/MessagingSession/0Mwaj00000LW8PlCAL/view",
+  "case_email": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrsoAAC/view",
+  "case_phone_breach": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrspAAC/view",
+  "voice_call": "https://pr1782405263810.lightning.force.com/lightning/r/VoiceCall/0LQaj000005lAM1GAM/view",
+  "case_web_queue": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrsqAAC/view",
+  "callback_request": "https://pr1782405263810.lightning.force.com/lightning/r/ContactRequest/0Tzaj0000000D0TCAU/view",
+  "case_closed": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrsrAAC/view",
+  "csat_invitation": "https://pr1782405263810.lightning.force.com/lightning/r/SurveyInvitation/0Kiaj0000009g01CAA/view",
+  "return_order": "https://pr1782405263810.lightning.force.com/lightning/r/ReturnOrder/2oNaj000000HNZhEAO/view",
+  "case_history_1": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrssAAC/view",
+  "case_history_2": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrstAAC/view",
+  "case_history_3": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rVrsuAAC/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001JUc4PAAT/view",
+  "knowledge_0": "https://pr1782405263810.lightning.force.com/lightning/r/Knowledge__kav/ka0aj000002eDJxAAM/view"
+ },
+ "created": [
+  {
+   "obj": "Entitlement",
+   "id": "550aj00001JUc4PAAT",
+   "label": "entitlement"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrsnAAC",
+   "label": "case [whatsapp_bot] Mi tanque estacionario marca 15% y la pipa no ha llegado"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrsoAAC",
+   "label": "case [email] Cobro duplicado de la renta mensual del tanque estacionario"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrspAAC",
+   "label": "case [phone_breach] Sin gas en casa: pipa programada no llegó en dos días"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrsqAAC",
+   "label": "case [web_queue] Quiero cambiar mis cilindros por un tanque estacionario"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrsrAAC",
+   "label": "case [closed] Cilindro de 45 kg entregado con la válvula dañada"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrssAAC",
+   "label": "case [history] Consulta del precio del litro de gas estacionario"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrstAAC",
+   "label": "case [history] Cambio de la ventana de entrega de la pipa"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rVrsuAAC",
+   "label": "case [history] Solicitud de copia de la factura del mes"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000IH2PAAW",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000TvrRtAAJ",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NjyKXEAZ",
+   "label": "task Confirmar con despacho la entrega de la pipa en Providencia"
+  },
+  {
+   "obj": "MessagingEndUser",
+   "id": "0PAaj00000GiUZ3GAN",
+   "label": "messaging end user"
+  },
+  {
+   "obj": "MessagingSession",
+   "id": "0Mwaj00000LW8PlCAL",
+   "label": "messaging session"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGbCAJ",
+   "label": "conversation entry 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGcCAJ",
+   "label": "conversation entry 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGdCAJ",
+   "label": "conversation entry 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGeCAJ",
+   "label": "conversation entry 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGfCAJ",
+   "label": "conversation entry 5"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGgCAJ",
+   "label": "conversation entry 6"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGhCAJ",
+   "label": "conversation entry 7"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGiCAJ",
+   "label": "conversation entry 8"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGjCAJ",
+   "label": "conversation entry 9"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbGkCAJ",
+   "label": "conversation entry 10"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000IH41AAG",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj0000081MDBAA2",
+   "label": "email 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj0000081MDCAA2",
+   "label": "email 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj0000081MDDAA2",
+   "label": "email 2"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000TvrV7AAJ",
+   "label": "case comment"
+  },
+  {
+   "obj": "VoiceCall",
+   "id": "0LQaj000005lAM1GAM",
+   "label": "voice call"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbIDCAZ",
+   "label": "voice transcript 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbIECAZ",
+   "label": "voice transcript 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbIFCAZ",
+   "label": "voice transcript 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbIGCAZ",
+   "label": "voice transcript 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArbIHCAZ",
+   "label": "voice transcript 5"
+  },
+  {
+   "obj": "ContactRequest",
+   "id": "0Tzaj0000000D0TCAU",
+   "label": "contact request (callback)"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000IH5dAAG",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NjySbEAJ",
+   "label": "task Llamar a Geronimo por CSAT 2/5 (válvula dañada)"
+  },
+  {
+   "obj": "ReturnOrder",
+   "id": "2oNaj000000HNZhEAO",
+   "label": "return order"
+  },
+  {
+   "obj": "ReturnOrderLineItem",
+   "id": "0Snaj000000KlsPCAS",
+   "label": "return line GLP-C45"
+  },
+  {
+   "obj": "SurveyInvitation",
+   "id": "0Kiaj0000009g01CAA",
+   "label": "survey invitation (CSAT)"
+  },
+  {
+   "obj": "SurveySubject",
+   "id": "0Vkaj0000007WCrCAM",
+   "label": "survey subject"
+  }
+ ]
+}

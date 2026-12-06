@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Form fields" subtitle="Default · focus · error" viewport="700x320" --><html><head><meta charset="utf-8"><title>Form fields</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#0B0C0E;color:#fff;font-family:var(--font-sans);padding:24px 28px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;max-width:520px}
+  label{font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
+  .input{background:#1A1B1E;color:#fff;border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:11px 13px;font:inherit;font-size:14px;transition:all .22s cubic-bezier(.2,.8,.2,1);outline:none}
+  .input:hover{border-color:rgba(255,255,255,.18)}
+  .input.focus{border-color:#0062FF;box-shadow:0 0 0 3px rgba(0,98,255,.25)}
+  .input.error{border-color:#D21E41}
+  .help{font-size:11px;color:rgba(255,255,255,.45)}
+  .err{font-size:11px;color:#D21E41}
+</style></head><body>
+  <div class="field"><label>Nombre completo</label><input class="input" placeholder="María Solís"></div>
+  <div class="field"><label>Email corporativo</label><input class="input focus" value="maria@empresa.com"><div class="help">Te contactamos en menos de 24 horas hábiles.</div></div>
+  <div class="field"><label>Teléfono</label><input class="input error" value="+52"><div class="err">Este campo es obligatorio.</div></div>
+</body></html>

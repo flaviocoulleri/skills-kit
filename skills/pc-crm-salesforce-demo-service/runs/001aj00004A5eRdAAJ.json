@@ -1,0 +1,488 @@
+{
+ "errors": [],
+ "warnings": [],
+ "counts": {
+  "Contact": 1,
+  "Entitlement": 1,
+  "QuickText": 1,
+  "Case": 10,
+  "CaseArticle": 3,
+  "CaseComment": 2,
+  "Task": 2,
+  "MessagingEndUser": 1,
+  "MessagingSession": 1,
+  "ConversationEntry": 15,
+  "EmailMessage": 3,
+  "VoiceCall": 1,
+  "ContactRequest": 1,
+  "ReturnOrder": 1,
+  "ReturnOrderLineItem": 1,
+  "SurveyInvitation": 1,
+  "SurveySubject": 1,
+  "Incident": 1,
+  "CaseRelatedIssue": 3,
+  "Swarm": 1,
+  "SwarmMember": 2
+ },
+ "cases": [
+  {
+   "scenario": "whatsapp_bot",
+   "case": "00002215",
+   "status": "Working",
+   "origin": "WhatsApp",
+   "created": "2026-10-27T10:58",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "email",
+   "case": "00002216",
+   "status": "Waiting on Customer",
+   "origin": "Email",
+   "created": "2026-10-26T17:58",
+   "closed": null,
+   "milestones": {
+    "completed": [
+     "First Response"
+    ],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "phone_breach",
+   "case": "00002217",
+   "status": "Escalated",
+   "origin": "Phone",
+   "created": "2026-10-25T11:58",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": [
+     "Solution Proposed",
+     "Case Closed"
+    ]
+   }
+  },
+  {
+   "scenario": "web_queue",
+   "case": "00002218",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-10-27T13:40",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "closed",
+   "case": "00002219",
+   "status": "Closed",
+   "origin": "Email",
+   "created": "2026-10-26T07:58",
+   "closed": "2026-10-27T14:01",
+   "milestones": {
+    "completed": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "incident",
+   "case": "00002220",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-10-27T12:28",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "incident",
+   "case": "00002221",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-10-27T12:28",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002222",
+   "status": "Closed",
+   "origin": "WhatsApp",
+   "created": "2026-06-29T13:58",
+   "closed": "2026-06-29T15:58",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002223",
+   "status": "Closed",
+   "origin": "Phone",
+   "created": "2026-08-13T13:58",
+   "closed": "2026-08-13T17:58",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002224",
+   "status": "Closed",
+   "origin": "WhatsApp",
+   "created": "2026-09-27T13:58",
+   "closed": "2026-09-27T16:58",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  }
+ ],
+ "agent": "Matias Lopez",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "service_assistant": true,
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj00004A5eRdAAJ/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "service_executive_dashboard": "https://pr1782405263810.lightning.force.com/lightning/r/Dashboard/01Zaj000008Mhl2EAC/view",
+  "omni_supervisor": "https://pr1782405263810.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbW5pOnN1cGVydmlzb3JQYW5lbCIsImF0dHJpYnV0ZXMiOnt9LCJzdGF0ZSI6e319",
+  "case_whatsapp_bot": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdFAAS/view",
+  "messaging_session": "https://pr1782405263810.lightning.force.com/lightning/r/MessagingSession/0Mwaj00000LVtk6CAD/view",
+  "case_email": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdGAAS/view",
+  "case_phone_breach": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdHAAS/view",
+  "voice_call": "https://pr1782405263810.lightning.force.com/lightning/r/VoiceCall/0LQaj000005l9OLGAY/view",
+  "case_web_queue": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdIAAS/view",
+  "callback_request": "https://pr1782405263810.lightning.force.com/lightning/r/ContactRequest/0Tzaj0000000CyrCAE/view",
+  "case_closed": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdJAAS/view",
+  "csat_invitation": "https://pr1782405263810.lightning.force.com/lightning/r/SurveyInvitation/0Kiaj0000009fn7CAA/view",
+  "return_order": "https://pr1782405263810.lightning.force.com/lightning/r/ReturnOrder/2oNaj000000HNEjEAO/view",
+  "case_incident_1": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdKAAS/view",
+  "case_incident_2": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdLAAS/view",
+  "case_history_1": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdMAAS/view",
+  "case_history_2": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdNAAS/view",
+  "case_history_3": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003rUkdOAAS/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001JUDIwAAP/view",
+  "incident": "https://pr1782405263810.lightning.force.com/lightning/r/Incident/0nyaj000000X1i5AAC/view",
+  "swarm": "https://pr1782405263810.lightning.force.com/lightning/r/Swarm/0sWaj0000000jzdEAA/view",
+  "knowledge_0": "https://pr1782405263810.lightning.force.com/lightning/r/Knowledge__kav/ka0aj000002eDJxAAM/view"
+ },
+ "created": [
+  {
+   "obj": "Contact",
+   "id": "003aj00002XupbhAAB",
+   "label": "contact Ortega"
+  },
+  {
+   "obj": "Entitlement",
+   "id": "550aj00001JUDIwAAP",
+   "label": "entitlement"
+  },
+  {
+   "obj": "QuickText",
+   "id": "574aj0000049vHhAAI",
+   "label": "quicktext Saludo Grupo Zeta Gas"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdFAAS",
+   "label": "case [whatsapp_bot] Cilindros de 45 kg pedidos ayer no llegaron — Sucursal Chapalita"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdGAAS",
+   "label": "case [email] Diferencia en la lectura del gasómetro — Food court Andares"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdHAAS",
+   "label": "case [phone_breach] Tanque estacionario al 12% y pipa bloqueada — Sucursal Zapopan"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdIAAS",
+   "label": "case [web_queue] Pedido de gas a granel sin pipa asignada — Sucursal Providencia"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdJAAS",
+   "label": "case [closed] Cilindros con sello de seguridad roto — Sucursal Tlaquepaque"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdKAAS",
+   "label": "case [incident] El pedido de granel de Providencia no aparece en la ruta de la pipa"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdLAAS",
+   "label": "case [incident] Pipa llegó sin orden de entrega — Sucursal Tlaquepaque"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdMAAS",
+   "label": "case [history] Consulta de precio de recarga de cilindro 45 kg"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdNAAS",
+   "label": "case [history] Cambio de ventana de entrega del rutero"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003rUkdOAAS",
+   "label": "case [history] Solicitud de comprobante de entrega del mes"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000IGeDAAW",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000Tvb3lAAB",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000Njsv3EAB",
+   "label": "task Confirmar con el rutero la entrega de 4 cilindros en Chapalita"
+  },
+  {
+   "obj": "MessagingEndUser",
+   "id": "0PAaj00000GiPvxGAF",
+   "label": "messaging end user"
+  },
+  {
+   "obj": "MessagingSession",
+   "id": "0Mwaj00000LVtk6CAD",
+   "label": "messaging session"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AranZCAR",
+   "label": "conversation entry 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AranaCAB",
+   "label": "conversation entry 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AranbCAB",
+   "label": "conversation entry 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArancCAB",
+   "label": "conversation entry 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArandCAB",
+   "label": "conversation entry 5"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraneCAB",
+   "label": "conversation entry 6"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AranfCAB",
+   "label": "conversation entry 7"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000ArangCAB",
+   "label": "conversation entry 8"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AranhCAB",
+   "label": "conversation entry 9"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraniCAB",
+   "label": "conversation entry 10"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000IGkfAAG",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj0000081KHpAAM",
+   "label": "email 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj0000081KHqAAM",
+   "label": "email 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj0000081KHrAAM",
+   "label": "email 2"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000TvbgTAAR",
+   "label": "case comment"
+  },
+  {
+   "obj": "VoiceCall",
+   "id": "0LQaj000005l9OLGAY",
+   "label": "voice call"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraqnCAB",
+   "label": "voice transcript 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraqoCAB",
+   "label": "voice transcript 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraqpCAB",
+   "label": "voice transcript 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraqqCAB",
+   "label": "voice transcript 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AraqrCAB",
+   "label": "voice transcript 5"
+  },
+  {
+   "obj": "ContactRequest",
+   "id": "0Tzaj0000000CyrCAE",
+   "label": "contact request (callback)"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000IGmHAAW",
+   "label": "case-article 0"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NjU38EAF",
+   "label": "task Llamar a Compras por CSAT 2/5 (cilindros con sello roto)"
+  },
+  {
+   "obj": "ReturnOrder",
+   "id": "2oNaj000000HNEjEAO",
+   "label": "return order"
+  },
+  {
+   "obj": "ReturnOrderLineItem",
+   "id": "0Snaj000000KlXRCA0",
+   "label": "return line GLP-C45"
+  },
+  {
+   "obj": "SurveyInvitation",
+   "id": "0Kiaj0000009fn7CAA",
+   "label": "survey invitation (CSAT)"
+  },
+  {
+   "obj": "SurveySubject",
+   "id": "0Vkaj0000007VzxCAE",
+   "label": "survey subject"
+  },
+  {
+   "obj": "Incident",
+   "id": "0nyaj000000X1i5AAC",
+   "label": "incident"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLaj000000ND2zEAG",
+   "label": "incident link [incident]"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLaj000000ND30EAG",
+   "label": "incident link [incident]"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLaj000000ND31EAG",
+   "label": "incident link [web_queue]"
+  },
+  {
+   "obj": "Swarm",
+   "id": "0sWaj0000000jzdEAA",
+   "label": "swarm"
+  },
+  {
+   "obj": "SwarmMember",
+   "id": "0sRaj0000000BDBEA2",
+   "label": "swarm member Brenda Service"
+  },
+  {
+   "obj": "SwarmMember",
+   "id": "0sRaj0000000BDCEA2",
+   "label": "swarm member Jay Service"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "errors": [],
+ "warnings": [
+  "scenarios not covered: ['whatsapp_bot'] (the base demo has one case per core scenario)"
+ ],
+ "counts": {
+  "Entitlement": 1,
+  "QuickText": 1,
+  "Case": 6,
+  "EmailMessage": 3,
+  "CaseComment": 1,
+  "VoiceCall": 1,
+  "ConversationEntry": 4,
+  "ContactRequest": 1,
+  "SurveyInvitation": 1,
+  "SurveySubject": 1,
+  "Swarm": 1,
+  "SwarmMember": 2
+ },
+ "cases": [
+  {
+   "scenario": "email",
+   "case": "00002427",
+   "status": "Waiting on Customer",
+   "origin": "Email",
+   "created": "2026-11-23T19:25",
+   "closed": null,
+   "milestones": {
+    "completed": [
+     "First Response"
+    ],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "phone_breach",
+   "case": "00002428",
+   "status": "Escalated",
+   "origin": "Phone",
+   "created": "2026-11-22T13:25",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": [
+     "Solution Proposed",
+     "Case Closed"
+    ]
+   }
+  },
+  {
+   "scenario": "web_queue",
+   "case": "00002429",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-11-24T15:07",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "closed",
+   "case": "00002430",
+   "status": "Closed",
+   "origin": "Email",
+   "created": "2026-11-23T09:25",
+   "closed": "2026-11-24T15:25",
+   "milestones": {
+    "completed": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002431",
+   "status": "Closed",
+   "origin": "Email",
+   "created": "2026-08-21T15:25",
+   "closed": "2026-08-21T21:25",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "history",
+   "case": "00002432",
+   "status": "Closed",
+   "origin": "Website",
+   "created": "2026-10-15T15:25",
+   "closed": "2026-10-15T19:25",
+   "milestones": {
+    "completed": [],
+    "running": [],
+    "overdue": []
+   }
+  }
+ ],
+ "agent": "Matias Lopez",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "service_assistant": true,
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj00004Fmwa5AAB/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "service_executive_dashboard": "https://pr1782405263810.lightning.force.com/lightning/r/Dashboard/01Zaj000008Mhl2EAC/view",
+  "omni_supervisor": "https://pr1782405263810.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbW5pOnN1cGVydmlzb3JQYW5lbCIsImF0dHJpYnV0ZXMiOnt9LCJzdGF0ZSI6e319",
+  "case_email": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znsx3AAA/view",
+  "case_phone_breach": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znsx4AAA/view",
+  "voice_call": "https://pr1782405263810.lightning.force.com/lightning/r/VoiceCall/0LQaj000005wp2TGAQ/view",
+  "case_web_queue": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znsx5AAA/view",
+  "callback_request": "https://pr1782405263810.lightning.force.com/lightning/r/ContactRequest/0Tzaj0000000Dy9CAE/view",
+  "case_closed": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znsx6AAA/view",
+  "csat_invitation": "https://pr1782405263810.lightning.force.com/lightning/r/SurveyInvitation/0Kiaj000000AzS1CAK/view",
+  "case_history_1": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znsx7AAA/view",
+  "case_history_2": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znsx8AAA/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001OizpSAAR/view",
+  "swarm": "https://pr1782405263810.lightning.force.com/lightning/r/Swarm/0sWaj0000000oEXEAY/view"
+ },
+ "created": [
+  {
+   "obj": "Entitlement",
+   "id": "550aj00001OizpSAAR",
+   "label": "entitlement"
+  },
+  {
+   "obj": "QuickText",
+   "id": "574aj000004OSTtAAO",
+   "label": "quicktext Saludo Gestión Técnica"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znsx3AAA",
+   "label": "case [email] Solicitud Gestión Técnica | American Glass | Validar perfiles para nuevos formatos de orden"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znsx4AAA",
+   "label": "case [phone_breach] Urgente: confirmar perfil AG-PL-482 antes del cierre de la orden"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znsx5AAA",
+   "label": "case [web_queue] Verificar tolerancia del perfil para línea de envasado"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znsx6AAA",
+   "label": "case [closed] Confirmar herramienta existente para formato de 500 ml"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znsx7AAA",
+   "label": "case [history] Estimado de tiempo para desarrollo de herramienta nueva"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znsx8AAA",
+   "label": "case [history] Revisión de plano Rev. B vs Rev. C"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000008e8a9AAA",
+   "label": "email 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000008e8aAAAQ",
+   "label": "email 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000008e8aBAAQ",
+   "label": "email 2"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000VpnT3AAJ",
+   "label": "case comment"
+  },
+  {
+   "obj": "VoiceCall",
+   "id": "0LQaj000005wp2TGAQ",
+   "label": "voice call"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuW7VCAV",
+   "label": "voice transcript 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuW7WCAV",
+   "label": "voice transcript 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuW7XCAV",
+   "label": "voice transcript 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuW7YCAV",
+   "label": "voice transcript 4"
+  },
+  {
+   "obj": "ContactRequest",
+   "id": "0Tzaj0000000Dy9CAE",
+   "label": "contact request (callback)"
+  },
+  {
+   "obj": "SurveyInvitation",
+   "id": "0Kiaj000000AzS1CAK",
+   "label": "survey invitation (CSAT)"
+  },
+  {
+   "obj": "SurveySubject",
+   "id": "0Vkaj0000008pYPCAY",
+   "label": "survey subject"
+  },
+  {
+   "obj": "Swarm",
+   "id": "0sWaj0000000oEXEAY",
+   "label": "swarm"
+  },
+  {
+   "obj": "SwarmMember",
+   "id": "0sRaj0000000DGbEAM",
+   "label": "swarm member Brenda Service"
+  },
+  {
+   "obj": "SwarmMember",
+   "id": "0sRaj0000000DGcEAM",
+   "label": "swarm member Jay Service"
+  }
+ ]
+}

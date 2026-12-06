@@ -1,0 +1,14 @@
+{
+  "https://pr1782405263810.my.salesforce.com": {
+    "_org": "demos2026 (flavio.coulleri@demos2026.com.mx)",
+    "dlo_instance_id": "1dlaj000007zhTtAAI",
+    "identity_resolution_id": "1iraj000000Tq0AAAS",
+    "space_id": "0Zuaj000006M4skCAC",
+    "content_prefix": "marketing--Default_Content_Workspace",
+    "record_type_id": "012aj00000CHvf5AAD",
+    "business_unit_id": "1QOaj000007uEPFGA2",
+    "advanced_flow_1_record_id": "2aFaj00000PL2GXEA1",
+    "advanced_flow_2_record_id": "2aFaj00000PHMNVEA5",
+    "executive_panel_url": "https://pr1782405263810.lightning.force.com/lightning/r/Dashboard/01Zaj00000BVt8LEAT/view"
+  }
+}

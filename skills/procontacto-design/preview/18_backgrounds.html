@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Background treatments" subtitle="Dark+glow · solid blue · gradient" viewport="700x200" --><html><head><meta charset="utf-8"><title>Background treatments</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;font-family:var(--font-sans);color:#fff;height:100%}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);height:100vh}
+  .cell{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;padding:18px;overflow:hidden}
+  .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:rgba(0,0,0,.3);padding:4px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+  .a{background:#0B0C0E}
+  .a::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 110%,rgba(0,98,255,.55),rgba(143,122,255,.25) 40%,transparent 70%)}
+  .b{background:#0062FF}
+  .c{background:linear-gradient(135deg,#0062FF,#8F7AFF)}
+  .label{position:relative;z-index:1}
+</style></head><body><div class="grid">
+  <div class="cell a"><span class="label">Cover · Dark + glow</span></div>
+  <div class="cell b"><span class="label">Section divider · Blue</span></div>
+  <div class="cell c"><span class="label">CTA band · Gradient</span></div>
+</div></body></html>

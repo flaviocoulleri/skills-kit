@@ -1,0 +1,96 @@
+<template>
+    <div class="__PREFIX__-card">
+
+        <!-- Loading -->
+        <div lwc:if={isLoading} class="__PREFIX__-loading">
+            <lightning-spinner alternative-text="Cargando vista 360" size="medium"></lightning-spinner>
+        </div>
+
+        <!-- Error -->
+        <div lwc:if={errorMessage} class="__PREFIX__-error" role="alert">
+            <lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon>
+            <span>{errorMessage}</span>
+        </div>
+
+        <!-- Empty (the record resolves to nothing to show, e.g. WorkOrder without Asset) -->
+        <div lwc:if={showEmpty} class="__PREFIX__-empty">
+            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+            <span>__EMPTY_MESSAGE__</span>
+        </div>
+
+        <!-- Main content -->
+        <div lwc:if={showContent} class="__PREFIX__-body">
+
+            <!-- Header: native record-highlights style, left aligned -->
+            <div class="__PREFIX__-header">
+                <div class="__PREFIX__-avatar">
+                    <!-- HEADER MODE "file": photo/logo file, initials fallback -->
+                    <img lwc:if={hasImage} src={imageUrl} alt={title} class="__PREFIX__-avatar-img" onerror={handleImageError} />
+                    <span lwc:else class="__PREFIX__-avatar-initials">{initials}</span>
+                    <!-- HEADER MODE "icon" (not a person/brand: appointment, work order...):
+                         replace the two lines above with
+                    <lightning-icon icon-name="__HEADER_ICON__" size="medium" class="__PREFIX__-avatar-icon"></lightning-icon>
+                    -->
+                </div>
+                <div class="__PREFIX__-heading">
+                    <p class="__PREFIX__-eyebrow">__EYEBROW__</p>
+                    <h2 class="__PREFIX__-name" title={title}>{title}</h2>
+                    <p lwc:if={subtitle} class="__PREFIX__-subtitle">{subtitle}</p>
+                </div>
+            </div>
+
+            <!-- Badges: status / type / rating. Color comes from a JS style map -->
+            <div lwc:if={hasBadges} class="__PREFIX__-badges">
+                <lightning-badge lwc:if={statusLabel} label={statusLabel} style={statusBadgeStyle} class="__PREFIX__-badge"></lightning-badge>
+                <lightning-badge lwc:if={typeLabel} label={typeLabel} class="__PREFIX__-badge"></lightning-badge>
+            </div>
+
+            <!-- Stat tiles: exactly 3. Counts use tile-num; text values add tile-num_small -->
+            <div class="__PREFIX__-tiles">
+                <div class="__PREFIX__-tile">
+                    <lightning-icon icon-name="__TILE1_ICON__" size="x-small" class="__PREFIX__-tile-icon"></lightning-icon>
+                    <span class="__PREFIX__-tile-num">{tile1Value}</span>
+                    <span class="__PREFIX__-tile-lbl">__TILE1_LABEL__</span>
+                </div>
+                <div class="__PREFIX__-tile">
+                    <lightning-icon icon-name="__TILE2_ICON__" size="x-small" class="__PREFIX__-tile-icon"></lightning-icon>
+                    <span class="__PREFIX__-tile-num">{tile2Value}</span>
+                    <span class="__PREFIX__-tile-lbl">__TILE2_LABEL__</span>
+                </div>
+                <div class="__PREFIX__-tile">
+                    <lightning-icon icon-name="__TILE3_ICON__" size="x-small" class="__PREFIX__-tile-icon"></lightning-icon>
+                    <span class="__PREFIX__-tile-num">{tile3Value}</span>
+                    <span class="__PREFIX__-tile-lbl">__TILE3_LABEL__</span>
+                </div>
+            </div>
+
+            <!-- Detail grid (native two-column record-detail pattern).
+                 Always-present fields show an em dash; optional ones hide with lwc:if.
+                 Long text spans both columns with __PREFIX__-detail_full. -->
+            <div class="__PREFIX__-details">
+                <div class="__PREFIX__-detail">
+                    <p class="__PREFIX__-detail-label">__DETAIL1_LABEL__</p>
+                    <p class="__PREFIX__-detail-value">{detail1Display}</p>
+                </div>
+                <div lwc:if={description} class="__PREFIX__-detail __PREFIX__-detail_full">
+                    <p class="__PREFIX__-detail-label">Descripción</p>
+                    <p class="__PREFIX__-detail-value">{description}</p>
+                </div>
+            </div>
+
+            <!-- OPTIONAL: related list section (kit components, line items, skills...) -->
+            <div lwc:if={hasItems} class="__PREFIX__-section">
+                <p class="__PREFIX__-section-label">__LIST_LABEL__</p>
+                <ul class="__PREFIX__-list">
+                    <template for:each={items} for:item="item">
+                        <li key={item.id} class="__PREFIX__-list-item">
+                            <span class="__PREFIX__-list-item-name">{item.name}</span>
+                            <span class="__PREFIX__-list-item-meta">{item.meta}</span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</template>

@@ -1,0 +1,78 @@
+{
+  "account_id": "001aj00003AyWEjAAN",
+  "patient": {
+    "FirstName": "Graciela", "LastName": "Ferreyra (smoke)", "PersonBirthdate": "1961-04-12",
+    "PersonGenderIdentity": "Female", "PersonMobilePhone": "+54 9 341 555 2210", "PersonEmail": "graciela.ferreyra@example.com",
+    "PersonMailingCity": "Rosario", "PersonMailingCountry": "Argentina"
+  },
+  "identifiers": [
+    {"IdValue": "HC-204518", "IdUsageType": "Official"},
+    {"IdValue": "DNI 14.552.871", "IdUsageType": "Secondary"}
+  ],
+  "facilities": [
+    {"Name": "Hospital Central — Sede Centro", "LocationType": "Facility", "LicensedBedCount": 180},
+    {"Name": "Hospital Central — Consultorios Externos", "LocationType": "Building"}
+  ],
+  "providers": [
+    {"Name": "Dra. Valeria Sosa (Clínica Médica)", "ProviderType": "Medical Doctor", "Status": "Active"},
+    {"Name": "Dr. Martín Iturbe (Cardiología)", "ProviderType": "Medical Doctor", "Status": "Active"},
+    {"Name": "Lic. Carla Benítez (Nutrición)", "ProviderType": "Ambulatory Care", "Status": "Active"}
+  ],
+  "codes": {
+    "hta": {"Name": "Hipertensión esencial (primaria)", "Code": "I10", "SourceSystem": "ICD-10"},
+    "dm2": {"Name": "Diabetes mellitus tipo 2", "Code": "E11", "SourceSystem": "ICD-10"},
+    "penicilina": {"Name": "Alergia a penicilina", "Code": "91936005", "SourceSystem": "SNOMED CT"},
+    "enalapril": {"Name": "Enalapril", "Code": "C09AA02", "SourceSystem": "ATC"},
+    "metformina": {"Name": "Metformina", "Code": "A10BA02", "SourceSystem": "ATC"},
+    "pas": {"Name": "Presión arterial sistólica", "Code": "8480-6", "SourceSystem": "LOINC"},
+    "hba1c": {"Name": "Hemoglobina glicosilada (HbA1c)", "Code": "4548-4", "SourceSystem": "LOINC"},
+    "gripe": {"Name": "Vacuna antigripal", "Code": "J07BB", "SourceSystem": "ATC"},
+    "fondo_ojo": {"Name": "Fondo de ojo", "Code": "252779009", "SourceSystem": "SNOMED CT"},
+    "interconsulta_cardio": {"Name": "Interconsulta con Cardiología", "Code": "306139009", "SourceSystem": "SNOMED CT"}
+  },
+  "encounters": [
+    {"_label": "Consulta inicial clínica médica", "Category": "Ambulatory", "Status": "Finished", "_days_ago": 180, "_facility": 1, "_providers": [0], "_diagnoses": [0, 1], "_reasons": [0]},
+    {"_label": "Control trimestral", "Category": "Ambulatory", "Status": "Finished", "_days_ago": 90, "_facility": 1, "_providers": [0, 2], "_diagnoses": [1]},
+    {"_label": "Guardia por cefalea y PA 170/100", "Category": "Emergency", "Status": "Finished", "_days_ago": 12, "_facility": 0, "_providers": [1], "_diagnoses": [0], "_reasons": [0]},
+    {"_label": "Turno cardiología", "Category": "Ambulatory", "Status": "Planned", "_days_ahead": 6, "_hour": 12, "_facility": 1, "_providers": [1]}
+  ],
+  "conditions": [
+    {"_code": "hta", "ProblemName": "Hipertensión arterial", "ConditionStatus": "Active", "DiagnosticStatus": "Confirmed", "Severity": "Moderate", "Type": "Problem List Item", "_onset_days_ago": 1460, "_encounter": 0},
+    {"_code": "dm2", "ProblemName": "Diabetes tipo 2", "ConditionStatus": "Active", "DiagnosticStatus": "Confirmed", "Severity": "Mild", "Type": "Problem List Item", "_onset_days_ago": 900, "_encounter": 0}
+  ],
+  "allergies": [
+    {"_code": "penicilina", "Type": "Allergy", "Category": "Medication", "Severity": "High", "Status": "Active", "VerificationStatus": "Confirmed", "_onset_days_ago": 9000}
+  ],
+  "medications": [
+    {"Name": "Enalapril 10 mg comprimidos", "MedicationCategory": "Generic Product", "_code": "enalapril", "_condition": 0, "_prescriber": 0, "_days_ago": 180, "_encounter": 0},
+    {"Name": "Metformina 850 mg comprimidos", "MedicationCategory": "Generic Product", "_code": "metformina", "_condition": 1, "_prescriber": 0, "_days_ago": 175}
+  ],
+  "vitals": [
+    {"Name": "Presión arterial sistólica (mmHg)", "_code": "pas", "LowerBaselineValue": 90, "UpperBaselineValue": 135, "_observer": 0,
+     "_points": [[180, 152], [150, 146], [120, 141], [90, 138], [45, 149], [12, 170], [3, 158]]},
+    {"Name": "HbA1c (%)", "_code": "hba1c", "Category": "Exam", "LowerBaselineValue": 4, "UpperBaselineValue": 7,
+     "_points": [[180, 8.1], [90, 7.4], [10, 7.2]]}
+  ],
+  "immunizations": [
+    {"_code": "gripe", "Status": "Completed", "_days_ago": 160, "_facility": 1, "Manufacturer": "Sanofi", "LotNumber": "AF2026-118"}
+  ],
+  "procedures": [
+    {"_code": "fondo_ojo", "Status": "Completed", "Outcome": "Successful", "_days_ago": 80, "_facility": 1, "_condition": 1}
+  ],
+  "referrals": [
+    {"_code": "interconsulta_cardio", "Type": "Order", "Status": "Active", "Priority": "Urgent", "_requester": 0, "_performer": 1, "_condition": 0, "_facility": 1, "_days_ago": 11,
+     "PatientInstruction": "Traer registro de presión de los últimos 7 días y estudios de laboratorio."}
+  ],
+  "barriers": [
+    {"Name": "Adherencia irregular a la medicación", "Status": "Open", "Priority": "High", "Description": "Refiere olvidar la toma nocturna de enalapril 2-3 veces por semana."}
+  ],
+  "alerts": [
+    {"_code": "penicilina", "Status": "Active", "Categories": "Drug", "CodeDescription": "Alergia severa a penicilina — no indicar betalactámicos", "_days_ago": 180}
+  ],
+  "program": {"Name": "Programa Pacientes Crónicos — Hospital Central (smoke)", "Category": "PatientServices", "Description": "Seguimiento de hipertensión y diabetes con controles trimestrales y educación nutricional."},
+  "care_tasks": [
+    {"Subject": "Llamar a la paciente para reforzar adherencia", "Priority": "High", "_days_ahead": 1, "_requested_by": 0},
+    {"Subject": "Enviar plan alimentario hiposódico", "Priority": "Normal", "_days_ahead": 3, "_requested_by": 2},
+    {"Subject": "Confirmar turno de cardiología", "Priority": "Normal", "_days_ago": 2}
+  ]
+}

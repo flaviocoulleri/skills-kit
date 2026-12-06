@@ -1,0 +1,178 @@
+{
+ "errors": [],
+ "warnings": [
+  "scenarios not covered: ['email', 'phone_breach', 'web_queue'] (the base demo has one case per core scenario)",
+  "Caso extra de la automatización de WhatsApp borrado (500aj00003znzAXAAY); sesión repuntada al caso whatsapp_bot"
+ ],
+ "counts": {
+  "Case": 3,
+  "CaseComment": 1,
+  "Task": 1,
+  "MessagingEndUser": 1,
+  "MessagingSession": 1,
+  "ConversationEntry": 7,
+  "Incident": 1,
+  "CaseRelatedIssue": 2
+ },
+ "cases": [
+  {
+   "scenario": "whatsapp_bot",
+   "case": "00002433",
+   "status": "Working",
+   "origin": "WhatsApp",
+   "created": "2026-11-24T12:26",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "incident",
+   "case": "00002434",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-11-24T13:56",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  },
+  {
+   "scenario": "incident",
+   "case": "00002435",
+   "status": "New",
+   "origin": "Website",
+   "created": "2026-11-24T13:56",
+   "closed": null,
+   "milestones": {
+    "completed": [],
+    "running": [
+     "First Response",
+     "Solution Proposed",
+     "Case Closed"
+    ],
+    "overdue": []
+   }
+  }
+ ],
+ "agent": "Matias Lopez",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "service_assistant": true,
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj00004Fmwa5AAB/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "service_executive_dashboard": "https://pr1782405263810.lightning.force.com/lightning/r/Dashboard/01Zaj000008Mhl2EAC/view",
+  "omni_supervisor": "https://pr1782405263810.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbW5pOnN1cGVydmlzb3JQYW5lbCIsImF0dHJpYnV0ZXMiOnt9LCJzdGF0ZSI6e319",
+  "case_whatsapp_bot": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znFcMAAU/view",
+  "messaging_session": "https://pr1782405263810.lightning.force.com/lightning/r/MessagingSession/0Mwaj00000MMCM1CAP/view",
+  "case_incident_1": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znFcNAAU/view",
+  "case_incident_2": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003znFcOAAU/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001OizpSAAR/view",
+  "incident": "https://pr1782405263810.lightning.force.com/lightning/r/Incident/0nyaj000000bzCbAAI/view"
+ },
+ "created": [
+  {
+   "obj": "Case",
+   "id": "500aj00003znFcMAAU",
+   "label": "case [whatsapp_bot] Consulta rápida: ¿el perfil AG-PL-482 tiene herramienta existente?"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znFcNAAU",
+   "label": "case [incident] No puedo ver la Rev. C del plano en el portal"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003znFcOAAU",
+   "label": "case [incident] El visor DWG queda cargando sin mostrar planos"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000VpneLAAR",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000P98eHEAR",
+   "label": "task Confirmar a Camila qué formatos cubre herramienta existente"
+  },
+  {
+   "obj": "MessagingEndUser",
+   "id": "0PAaj00000HLNO1GAP",
+   "label": "messaging end user"
+  },
+  {
+   "obj": "MessagingSession",
+   "id": "0Mwaj00000MMCM1CAP",
+   "label": "messaging session"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWAjCAN",
+   "label": "conversation entry 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWAkCAN",
+   "label": "conversation entry 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWAlCAN",
+   "label": "conversation entry 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWAmCAN",
+   "label": "conversation entry 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWAnCAN",
+   "label": "conversation entry 5"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWAoCAN",
+   "label": "conversation entry 6"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000AuWApCAN",
+   "label": "conversation entry 7"
+  },
+  {
+   "obj": "Incident",
+   "id": "0nyaj000000bzCbAAI",
+   "label": "incident"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLaj000000QXd3EAG",
+   "label": "incident link [incident]"
+  },
+  {
+   "obj": "CaseRelatedIssue",
+   "id": "0oLaj000000QXd4EAG",
+   "label": "incident link [incident]"
+  }
+ ]
+}

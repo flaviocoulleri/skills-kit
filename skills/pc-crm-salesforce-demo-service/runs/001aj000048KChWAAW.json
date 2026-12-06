@@ -1,0 +1,230 @@
+{
+ "errors": [],
+ "warnings": [
+  "Caso extra de la automatización de WhatsApp borrado (500aj00003q87HoAAI); sesión repuntada al caso whatsapp_bot"
+ ],
+ "counts": {
+  "Entitlement": 1,
+  "QuickText": 1,
+  "Case": 5,
+  "CaseComment": 2,
+  "Task": 3,
+  "MessagingEndUser": 1,
+  "MessagingSession": 1,
+  "ConversationEntry": 9,
+  "EmailMessage": 3
+ },
+ "cases": [
+  {
+   "scenario": "whatsapp_bot",
+   "case": "00002137",
+   "status": "Working",
+   "origin": "WhatsApp",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  },
+  {
+   "scenario": "email",
+   "case": "00002138",
+   "status": "Waiting on Customer",
+   "origin": "Email",
+   "milestones": 3,
+   "overdue": [
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  },
+  {
+   "scenario": "phone_breach",
+   "case": "00002139",
+   "status": "Escalated",
+   "origin": "Phone",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  },
+  {
+   "scenario": "web_queue",
+   "case": "00002140",
+   "status": "New",
+   "origin": "Website",
+   "milestones": 3,
+   "overdue": [
+    "First Response"
+   ]
+  },
+  {
+   "scenario": "closed",
+   "case": "00002141",
+   "status": "Closed",
+   "origin": "Email",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  }
+ ],
+ "agent": "Brenda Service",
+ "queue": "SDO_Service_Priority",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj000048KChWAAW/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "service_executive_dashboard": "https://pr1782405263810.lightning.force.com/lightning/r/Dashboard/01Zaj000008Mhl2EAC/view",
+  "omni_supervisor": "https://pr1782405263810.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJvbW5pOnN1cGVydmlzb3JQYW5lbCIsImF0dHJpYnV0ZXMiOnt9LCJzdGF0ZSI6e319",
+  "case_whatsapp_bot": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003q8kEHAAY/view",
+  "messaging_session": "https://pr1782405263810.lightning.force.com/lightning/r/MessagingSession/0Mwaj00000LLm8nCAD/view",
+  "case_email": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003q8kEIAAY/view",
+  "case_phone_breach": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003q8kEJAAY/view",
+  "case_web_queue": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003q8kEKAAY/view",
+  "case_closed": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003q8kELAAY/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001Ihm9pAAB/view"
+ },
+ "created": [
+  {
+   "obj": "Entitlement",
+   "id": "550aj00001Ihm9pAAB",
+   "label": "entitlement"
+  },
+  {
+   "obj": "QuickText",
+   "id": "574aj0000047XhhAAE",
+   "label": "quicktext Saludo Repuestos CODACA"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003q8kEHAAY",
+   "label": "case [whatsapp_bot] Pastillas de freno Hino 300 – unidad P-733 vuelve a fallar"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003q8kEIAAY",
+   "label": "case [email] Diferencia entre proforma y factura – reposición de septiembre"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003q8kEJAAY",
+   "label": "case [phone_breach] Unidad Hino 500 P-901 detenida en ruta por falta de filtro de combustible"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003q8kEKAAY",
+   "label": "case [web_queue] Solicitud de kits de filtros para 10 unidades Hino 500"
+  },
+  {
+   "obj": "Case",
+   "id": "500aj00003q8kELAAY",
+   "label": "case [closed] Entrega incompleta de líquido de frenos DOT 4"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000Tah2XAAR",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NZoj3EAD",
+   "label": "task Reservar juego de pastillas en bodega Villa Nueva"
+  },
+  {
+   "obj": "MessagingEndUser",
+   "id": "0PAaj00000GbXbhGAF",
+   "label": "messaging end user"
+  },
+  {
+   "obj": "MessagingSession",
+   "id": "0Mwaj00000LLm8nCAD",
+   "label": "messaging session"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VdCAJ",
+   "label": "conversation entry 1"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VeCAJ",
+   "label": "conversation entry 2"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VfCAJ",
+   "label": "conversation entry 3"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VgCAJ",
+   "label": "conversation entry 4"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VhCAJ",
+   "label": "conversation entry 5"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9ViCAJ",
+   "label": "conversation entry 6"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VjCAJ",
+   "label": "conversation entry 7"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VkCAJ",
+   "label": "conversation entry 8"
+  },
+  {
+   "obj": "ConversationEntry",
+   "id": "0Zyaj00000Ar9VlCAJ",
+   "label": "conversation entry 9"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000007wHUHAA2",
+   "label": "email 0"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000007wHUIAA2",
+   "label": "email 1"
+  },
+  {
+   "obj": "EmailMessage",
+   "id": "02saj000007wHUJAA2",
+   "label": "email 2"
+  },
+  {
+   "obj": "CaseComment",
+   "id": "00aaj00000Tah8zAAB",
+   "label": "case comment"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NZontEAD",
+   "label": "task Llamada entrante: unidad P-901 detenida en Mazatenango"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000NZonuEAD",
+   "label": "task Coordinar envío urgente de filtro a Mazatenango"
+  }
+ ]
+}

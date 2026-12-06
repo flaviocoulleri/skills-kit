@@ -1,0 +1,464 @@
+{
+ "errors": [],
+ "warnings": [
+  "vitals[1]: < 4 points — the trend will not read as a trend"
+ ],
+ "patient": "Graciela Ferreyra (smoke)",
+ "patient_id": "001aj000042gxRvAAI",
+ "provider_account": "Hospital Central",
+ "codes_reused": 0,
+ "counts_created": {
+  "Account": 1,
+  "Identifier": 2,
+  "HealthcareFacility": 2,
+  "HealthcareProvider": 3,
+  "CodeSet": 10,
+  "CodeSetBundle": 10,
+  "ClinicalEncounter": 4,
+  "ClinicalEncounterProvider": 5,
+  "HealthCondition": 2,
+  "ClinicalEncounterDiagnosis": 4,
+  "ClinicalEncounterReason": 2,
+  "AllergyIntolerance": 1,
+  "Medication": 2,
+  "MedicationRequest": 2,
+  "MedicationStatement": 2,
+  "CareObservation": 10,
+  "PatientImmunization": 1,
+  "PatientMedicalProcedure": 1,
+  "ClinicalServiceRequest": 1,
+  "CareBarrier": 1,
+  "ClinicalAlert": 1,
+  "CareProgram": 1,
+  "CareProgramEnrollee": 1,
+  "Task": 3,
+  "CareTask": 3,
+  "Event": 1
+ },
+ "counts_in_org": {
+  "HealthCondition": 2,
+  "AllergyIntolerance": 1,
+  "MedicationRequest": 2,
+  "MedicationStatement": 2,
+  "ClinicalEncounter": 4,
+  "CareObservation": 10,
+  "PatientImmunization": 1,
+  "PatientMedicalProcedure": 1,
+  "ClinicalServiceRequest": 1,
+  "CareBarrier": 1,
+  "ClinicalAlert": 1,
+  "Identifier": 2,
+  "CareTask": 3,
+  "CareProgramEnrollee": 1
+ },
+ "links": {
+  "patient": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj000042gxRvAAI/view",
+  "provider_account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj00003AyWEjAAN/view",
+  "facility_0": "https://pr1782405263810.lightning.force.com/lightning/r/HealthcareFacility/0klaj00000034VJAAY/view",
+  "facility_1": "https://pr1782405263810.lightning.force.com/lightning/r/HealthcareFacility/0klaj00000034VKAAY/view",
+  "provider_1": "https://pr1782405263810.lightning.force.com/lightning/r/HealthcareProvider/0cmaj000004Vc3WAAS/view",
+  "provider_2": "https://pr1782405263810.lightning.force.com/lightning/r/HealthcareProvider/0cmaj000004Vc3XAAS/view",
+  "provider_3": "https://pr1782405263810.lightning.force.com/lightning/r/HealthcareProvider/0cmaj000004Vc3YAAS/view",
+  "encounter_0": "https://pr1782405263810.lightning.force.com/lightning/r/ClinicalEncounter/0kGaj0000001IR7EAM/view",
+  "encounter_1": "https://pr1782405263810.lightning.force.com/lightning/r/ClinicalEncounter/0kGaj0000001IR8EAM/view",
+  "encounter_2": "https://pr1782405263810.lightning.force.com/lightning/r/ClinicalEncounter/0kGaj0000001IR9EAM/view",
+  "encounter_3": "https://pr1782405263810.lightning.force.com/lightning/r/ClinicalEncounter/0kGaj0000001IRAEA2/view",
+  "condition_0": "https://pr1782405263810.lightning.force.com/lightning/r/HealthCondition/0j4aj0000003UUbAAM/view",
+  "condition_1": "https://pr1782405263810.lightning.force.com/lightning/r/HealthCondition/0j4aj0000003UUcAAM/view",
+  "allergy_0": "https://pr1782405263810.lightning.force.com/lightning/r/AllergyIntolerance/0ibaj0000002xGvAAI/view",
+  "prescription_0": "https://pr1782405263810.lightning.force.com/lightning/r/MedicationRequest/0kmaj0000003amvAAA/view",
+  "prescription_1": "https://pr1782405263810.lightning.force.com/lightning/r/MedicationRequest/0kmaj0000003aoXAAQ/view",
+  "immunization_0": "https://pr1782405263810.lightning.force.com/lightning/r/PatientImmunization/0jKaj000000PgiPEAS/view",
+  "procedure_0": "https://pr1782405263810.lightning.force.com/lightning/r/PatientMedicalProcedure/0jQaj000000122zEAA/view",
+  "referral_0": "https://pr1782405263810.lightning.force.com/lightning/r/ClinicalServiceRequest/0jyaj0000001rtVAAQ/view",
+  "barrier_0": "https://pr1782405263810.lightning.force.com/lightning/r/CareBarrier/0Voaj000000OtWPCA0/view",
+  "alert_0": "https://pr1782405263810.lightning.force.com/lightning/r/ClinicalAlert/0l9aj00000001DpAAI/view",
+  "care_program_0": "https://pr1782405263810.lightning.force.com/lightning/r/CareProgram/0Zeaj000000iZJpCAM/view",
+  "list_HealthCondition": "https://pr1782405263810.lightning.force.com/lightning/o/HealthCondition/list",
+  "list_ClinicalEncounter": "https://pr1782405263810.lightning.force.com/lightning/o/ClinicalEncounter/list",
+  "list_CareObservation": "https://pr1782405263810.lightning.force.com/lightning/o/CareObservation/list",
+  "list_MedicationStatement": "https://pr1782405263810.lightning.force.com/lightning/o/MedicationStatement/list"
+ },
+ "created": [
+  {
+   "obj": "Account",
+   "id": "001aj000042gxRvAAI",
+   "label": "patient"
+  },
+  {
+   "obj": "Identifier",
+   "id": "0hkaj00000023D7AAI",
+   "label": "identifier HC-204518"
+  },
+  {
+   "obj": "Identifier",
+   "id": "0hkaj00000023D8AAI",
+   "label": "identifier DNI 14.552.871"
+  },
+  {
+   "obj": "HealthcareFacility",
+   "id": "0klaj00000034VJAAY",
+   "label": "HealthcareFacility Hospital Central — Sede Centro"
+  },
+  {
+   "obj": "HealthcareFacility",
+   "id": "0klaj00000034VKAAY",
+   "label": "HealthcareFacility Hospital Central — Consultorios Externos"
+  },
+  {
+   "obj": "HealthcareProvider",
+   "id": "0cmaj000004Vc3WAAS",
+   "label": "HealthcareProvider Dra. Valeria Sosa (Clínica Médica)"
+  },
+  {
+   "obj": "HealthcareProvider",
+   "id": "0cmaj000004Vc3XAAS",
+   "label": "HealthcareProvider Dr. Martín Iturbe (Cardiología)"
+  },
+  {
+   "obj": "HealthcareProvider",
+   "id": "0cmaj000004Vc3YAAS",
+   "label": "HealthcareProvider Lic. Carla Benítez (Nutrición)"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoLAAU",
+   "label": "codeset I10"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoMAAU",
+   "label": "codeset E11"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoNAAU",
+   "label": "codeset 91936005"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoOAAU",
+   "label": "codeset C09AA02"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoPAAU",
+   "label": "codeset A10BA02"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoQAAU",
+   "label": "codeset 8480-6"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoRAAU",
+   "label": "codeset 4548-4"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoSAAU",
+   "label": "codeset J07BB"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoTAAU",
+   "label": "codeset 252779009"
+  },
+  {
+   "obj": "CodeSet",
+   "id": "0hsaj0000006NoUAAU",
+   "label": "codeset 306139009"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYjEAO",
+   "label": "bundle I10"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYkEAO",
+   "label": "bundle E11"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYlEAO",
+   "label": "bundle 91936005"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYmEAO",
+   "label": "bundle C09AA02"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYnEAO",
+   "label": "bundle A10BA02"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYoEAO",
+   "label": "bundle 8480-6"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYpEAO",
+   "label": "bundle 4548-4"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYqEAO",
+   "label": "bundle J07BB"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYrEAO",
+   "label": "bundle 252779009"
+  },
+  {
+   "obj": "CodeSetBundle",
+   "id": "0iPaj000004SUYsEAO",
+   "label": "bundle 306139009"
+  },
+  {
+   "obj": "ClinicalEncounter",
+   "id": "0kGaj0000001IR7EAM",
+   "label": "encounter Consulta inicial clínica médica"
+  },
+  {
+   "obj": "ClinicalEncounter",
+   "id": "0kGaj0000001IR8EAM",
+   "label": "encounter Control trimestral"
+  },
+  {
+   "obj": "ClinicalEncounter",
+   "id": "0kGaj0000001IR9EAM",
+   "label": "encounter Guardia por cefalea y PA 170/100"
+  },
+  {
+   "obj": "ClinicalEncounter",
+   "id": "0kGaj0000001IRAEA2",
+   "label": "encounter Turno cardiología"
+  },
+  {
+   "obj": "ClinicalEncounterProvider",
+   "id": "0kMaj00000000zJEAQ",
+   "label": "encounter provider"
+  },
+  {
+   "obj": "ClinicalEncounterProvider",
+   "id": "0kMaj00000000zKEAQ",
+   "label": "encounter provider"
+  },
+  {
+   "obj": "ClinicalEncounterProvider",
+   "id": "0kMaj00000000zLEAQ",
+   "label": "encounter provider"
+  },
+  {
+   "obj": "ClinicalEncounterProvider",
+   "id": "0kMaj00000000zMEAQ",
+   "label": "encounter provider"
+  },
+  {
+   "obj": "ClinicalEncounterProvider",
+   "id": "0kMaj00000000zNEAQ",
+   "label": "encounter provider"
+  },
+  {
+   "obj": "HealthCondition",
+   "id": "0j4aj0000003UUbAAM",
+   "label": "condition Hipertensión arterial"
+  },
+  {
+   "obj": "HealthCondition",
+   "id": "0j4aj0000003UUcAAM",
+   "label": "condition Diabetes tipo 2"
+  },
+  {
+   "obj": "ClinicalEncounterDiagnosis",
+   "id": "0kZaj00000003p7EAA",
+   "label": "encounter diagnosis"
+  },
+  {
+   "obj": "ClinicalEncounterDiagnosis",
+   "id": "0kZaj00000003p8EAA",
+   "label": "encounter diagnosis"
+  },
+  {
+   "obj": "ClinicalEncounterDiagnosis",
+   "id": "0kZaj00000003p9EAA",
+   "label": "encounter diagnosis"
+  },
+  {
+   "obj": "ClinicalEncounterDiagnosis",
+   "id": "0kZaj00000003pAEAQ",
+   "label": "encounter diagnosis"
+  },
+  {
+   "obj": "ClinicalEncounterReason",
+   "id": "0lmaj00000000WHAAY",
+   "label": "encounter reason"
+  },
+  {
+   "obj": "ClinicalEncounterReason",
+   "id": "0lmaj00000000WIAAY",
+   "label": "encounter reason"
+  },
+  {
+   "obj": "AllergyIntolerance",
+   "id": "0ibaj0000002xGvAAI",
+   "label": "allergy penicilina"
+  },
+  {
+   "obj": "Medication",
+   "id": "0itaj0000004BMfAAM",
+   "label": "medication Enalapril 10 mg comprimidos"
+  },
+  {
+   "obj": "MedicationRequest",
+   "id": "0kmaj0000003amvAAA",
+   "label": "medication request Enalapril 10 mg comprimidos"
+  },
+  {
+   "obj": "MedicationStatement",
+   "id": "0juaj0000002ucPAAQ",
+   "label": "medication statement Enalapril 10 mg comprimidos"
+  },
+  {
+   "obj": "Medication",
+   "id": "0itaj0000004BOHAA2",
+   "label": "medication Metformina 850 mg comprimidos"
+  },
+  {
+   "obj": "MedicationRequest",
+   "id": "0kmaj0000003aoXAAQ",
+   "label": "medication request Metformina 850 mg comprimidos"
+  },
+  {
+   "obj": "MedicationStatement",
+   "id": "0juaj0000002ue1AAA",
+   "label": "medication statement Metformina 850 mg comprimidos"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iULEAY",
+   "label": "observation Presión arterial sistólica (mmHg) -180d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUMEAY",
+   "label": "observation Presión arterial sistólica (mmHg) -150d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUNEAY",
+   "label": "observation Presión arterial sistólica (mmHg) -120d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUOEAY",
+   "label": "observation Presión arterial sistólica (mmHg) -90d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUPEAY",
+   "label": "observation Presión arterial sistólica (mmHg) -45d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUQEAY",
+   "label": "observation Presión arterial sistólica (mmHg) -12d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUREAY",
+   "label": "observation Presión arterial sistólica (mmHg) -3d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUSEAY",
+   "label": "observation HbA1c (%) -180d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUTEAY",
+   "label": "observation HbA1c (%) -90d"
+  },
+  {
+   "obj": "CareObservation",
+   "id": "0hIaj0000003iUUEAY",
+   "label": "observation HbA1c (%) -10d"
+  },
+  {
+   "obj": "PatientImmunization",
+   "id": "0jKaj000000PgiPEAS",
+   "label": "immunization gripe"
+  },
+  {
+   "obj": "PatientMedicalProcedure",
+   "id": "0jQaj000000122zEAA",
+   "label": "procedure fondo_ojo"
+  },
+  {
+   "obj": "ClinicalServiceRequest",
+   "id": "0jyaj0000001rtVAAQ",
+   "label": "referral interconsulta_cardio"
+  },
+  {
+   "obj": "CareBarrier",
+   "id": "0Voaj000000OtWPCA0",
+   "label": "barrier Adherencia irregular a la medicación"
+  },
+  {
+   "obj": "ClinicalAlert",
+   "id": "0l9aj00000001DpAAI",
+   "label": "alert penicilina"
+  },
+  {
+   "obj": "CareProgram",
+   "id": "0Zeaj000000iZJpCAM",
+   "label": "care program Programa Pacientes Crónicos — Hospital Central (smoke)"
+  },
+  {
+   "obj": "CareProgramEnrollee",
+   "id": "0Wwaj0000005UwjCAE",
+   "label": "care program enrollee"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000MzSp7EAF",
+   "label": "task Llamar a la paciente para reforzar adherencia"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000MzSp8EAF",
+   "label": "task Enviar plan alimentario hiposódico"
+  },
+  {
+   "obj": "Task",
+   "id": "00Taj00000MzSp9EAF",
+   "label": "task Confirmar turno de cardiología"
+  },
+  {
+   "obj": "CareTask",
+   "id": "21faj0000009XhVAAU",
+   "label": "care task Llamar a la paciente para reforzar adherencia"
+  },
+  {
+   "obj": "CareTask",
+   "id": "21faj0000009XhWAAU",
+   "label": "care task Enviar plan alimentario hiposódico"
+  },
+  {
+   "obj": "CareTask",
+   "id": "21faj0000009XhXAAU",
+   "label": "care task Confirmar turno de cardiología"
+  },
+  {
+   "obj": "Event",
+   "id": "00Uaj000008BbfZEAS",
+   "label": "event turno"
+  }
+ ]
+}

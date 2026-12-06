@@ -1,0 +1,52 @@
+{
+ "errors": [],
+ "warnings": [
+  "scenarios not covered: ['whatsapp_bot', 'email', 'phone_breach', 'web_queue'] (the base demo has one case per core scenario)"
+ ],
+ "counts": {
+  "Case": 1,
+  "CaseArticle": 1
+ },
+ "cases": [
+  {
+   "scenario": "closed",
+   "case": "00001939",
+   "status": "Closed",
+   "origin": "Email",
+   "milestones": 3,
+   "overdue": [
+    "First Response",
+    "Solution Proposed",
+    "Case Closed"
+   ]
+  }
+ ],
+ "agent": "Brenda Service",
+ "queue": "SDO_Service_General",
+ "macros": [
+  "Close Case",
+  "Phone Message - Email - Reminder",
+  "Propose Resolution",
+  "Request Information - Email",
+  "Update Case Status to New"
+ ],
+ "links": {
+  "account": "https://pr1782405263810.lightning.force.com/lightning/r/Account/001aj000042k8KMAAY/view",
+  "console": "https://pr1782405263810.lightning.force.com/lightning/app/06maj00000U4IV2AAN",
+  "case_closed": "https://pr1782405263810.lightning.force.com/lightning/r/Case/500aj00003lCpzpAAC/view",
+  "entitlement": "https://pr1782405263810.lightning.force.com/lightning/r/Entitlement/550aj00001GJmlcAAD/view",
+  "knowledge_0": "https://pr1782405263810.lightning.force.com/lightning/r/Knowledge__kav/ka0aj0000038A3hAAE/view"
+ },
+ "created": [
+  {
+   "obj": "Case",
+   "id": "500aj00003lCpzpAAC",
+   "label": "case [closed] Consulta: ¿la ergometría requiere ayuno?"
+  },
+  {
+   "obj": "CaseArticle",
+   "id": "0gvaj000000HBiDAAW",
+   "label": "case-article 0"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "map": {
+  "001aj00004DIx9lAAD": "001bm00003CoDrFAAV",
+  "00Qaj000013JUzREAW": "00Qbm00000vr0c9EAA",
+  "006aj00000g9k6gAAA": "006bm00000aF7HNAA0",
+  "00kaj00000wMjEnAAK": "00kbm00000mBqinAAC",
+  "00kaj00000wMjEoAAK": "00kbm00000mBqioAAC",
+  "801aj00004DFIZOAA5": "801bm00003CoDuTAAV",
+  "801aj00004DFIZPAA5": "801bm00003CoDuUAAV",
+  "801aj00004DFIZQAA5": "801bm00003CoDuVAAV",
+  "802aj00000kC1p3AAC": "802bm00000eQvgLAAS",
+  "802aj00000kC1p4AAC": "802bm00000eQvgMAAS",
+  "802aj00000kC1p5AAC": "802bm00000eQvgNAAS",
+  "802aj00000kC1p6AAC": "802bm00000eQvgOAAS",
+  "500aj00003sQuNiAAK": "500bm00003KkoG5AAJ",
+  "0Q0aj000003rBoPCAU": "0Q0bm000003vXVNCA2",
+  "0QLaj000004pCknGAE": "0QLbm000004xNj3GAE",
+  "0QLaj000004pCkoGAE": "0QLbm000004xNj4GAE",
+  "00Taj00000NtSckEAF": "00Tbm00000Ivo49EAB",
+  "00Taj00000NtRYjEAN": "00Tbm00000Ivo4AEAR",
+  "00Taj00000NtSmPEAV": "00Tbm00000Ivo4BEAR",
+  "00Taj00000NtScjEAF": "00Tbm00000Ivo4CEAR",
+  "00Taj00000NtSeLEAV": "00Tbm00000Ivo4DEAR"
+ },
+ "links": {
+  "Account": "https://pr1792509988154.lightning.force.com/lightning/r/Account/001bm00003CoDrFAAV/view",
+  "Lead": "https://pr1792509988154.lightning.force.com/lightning/r/Lead/00Qbm00000vr0c9EAA/view",
+  "Opportunity: Cosecha Privada - Camila y amigas (12 personas)": "https://pr1792509988154.lightning.force.com/lightning/r/Opportunity/006bm00000aF7HNAA0/view",
+  "Quote: Cosecha Privada 12 personas": "https://pr1792509988154.lightning.force.com/lightning/r/Quote/0Q0bm000003vXVNCA2/view"
+ }
+}
